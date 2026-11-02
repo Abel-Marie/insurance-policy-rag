@@ -1,0 +1,17 @@
+# CI regression gate (`make gate`, `python -m insurance_policy_rag.evals.run --gate`, and
+# tests/test_gate.py). Evaluated on the held-out TEST split with the shipped configuration
+# (verification on, abstention threshold as tuned on dev in evals/results/abstention_threshold.json).
+# Values sit a little below the v1.0.0 results so that a regression, not noise, fails the build;
+# the pipeline is deterministic, so any drop is a real change.
+split: test
+config: verified
+min:
+  answer_accuracy: 0.90
+  citation_doc_precision: 0.95
+  citation_page_accuracy: 0.95
+  abstention_precision: 0.70
+  abstention_recall: 0.60
+  false_premise_correction_rate: 0.70
+max:
+  unsupported_claim_rate: 0.02
+  answered_error_rate: 0.20

@@ -31,11 +31,13 @@ from pathlib import Path
 from typing import Any
 
 from insurance_policy_rag.config import Settings, get_settings
+from insurance_policy_rag.evals.gate import check, load_thresholds
 from insurance_policy_rag.evals.golden import load_golden
 from insurance_policy_rag.evals.graders import ANSWERABLE, GroundTruthJudge, grade, summarize
 from insurance_policy_rag.evals.retrieval_eval import RETRIEVAL_CONFIGS, evaluate_retrieval
 from insurance_policy_rag.evals.verifier_stress import run_verifier_stress
 from insurance_policy_rag.generate.schema import PipelineResponse
+from insurance_policy_rag.ingest.loader import ensure_corpus
 from insurance_policy_rag.models import Parent
 from insurance_policy_rag.pipeline import RagPipeline, resolve_threshold
 from insurance_policy_rag.retrieve.hybrid import HybridRetriever, build_retriever
@@ -58,6 +60,7 @@ class EvalContext:
 
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
+        ensure_corpus(self.settings)
         self._retrievers: dict[str, HybridRetriever] = {}
         self.truth: dict[str, Any] = json.loads(
             (self.settings.corpus_dir / "ground_truth.json").read_text(encoding="utf-8")
@@ -249,15 +252,30 @@ def run_all(ctx: EvalContext, out_dir: Path) -> dict[str, Any]:
     return summaries
 
 
+def run_gate(ctx: EvalContext) -> tuple[list[str], dict[str, Any]]:
+    thresholds = load_thresholds(ctx.settings.evals_dir / "thresholds.yaml")
+    payload = run_config(ctx, thresholds.get("config", "verified"), thresholds.get("split", "test"))
+    return check(payload["summary"], thresholds), payload["summary"]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="verified", choices=[*CONFIGS, "oracle", "null"])
     parser.add_argument("--split", default="test", choices=["dev", "test", "all"])
     parser.add_argument("--all", action="store_true", help="run every configuration")
+    parser.add_argument("--gate", action="store_true", help="enforce evals/thresholds.yaml")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
     ctx = EvalContext()
     out_dir = args.out or ctx.settings.evals_dir / "results"
+    if args.gate:
+        problems, summary = run_gate(ctx)
+        for p in problems:
+            print(f"GATE FAIL: {p}", file=sys.stderr)
+        if not problems:
+            keys = ("answer_accuracy", "unsupported_claim_rate", "abstention_recall")
+            print("gate passed: " + ", ".join(f"{k}={summary[k]}" for k in keys))
+        return 1 if problems else 0
     if args.all:
         from insurance_policy_rag.evals.report import write_report
 

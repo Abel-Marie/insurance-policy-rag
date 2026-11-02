@@ -17,6 +17,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy src
       - run: uv run pytest
+      - name: Hallucination / faithfulness regression gate (evals/thresholds.yaml)
+        run: uv run python -m insurance_policy_rag.evals.run --gate
 
   terraform:
     runs-on: ubuntu-latest
