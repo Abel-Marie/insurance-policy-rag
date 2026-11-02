@@ -1,0 +1,11 @@
+# Template for scripts/fetch_public_sources.py. Fill in real public URLs yourself; nothing in this
+# repository downloads them, and no evaluation number in the README uses them.
+documents:
+  - doc_id: example-n4-prospectus
+    url: https://www.sec.gov/Archives/edgar/data/0000000000/000000000000000000/example-n4.pdf
+    document_type: sec_form_n4_prospectus
+    form_number: "N-4"
+  - doc_id: example-annuity-buyers-guide
+    url: https://example.org/annuity-buyers-guide.pdf
+    document_type: buyers_guide
+    form_number: "guide"

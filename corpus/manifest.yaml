@@ -1,0 +1,573 @@
+corpus: insurance-policy-rag synthetic policy corpus
+synthetic: true
+note: All insurers, products, regulators and jurisdictions are invented. Documents imitate the structure
+  of SEC Form N-4/N-6 prospectuses, specimen contracts, NAIC-style buyer's guides and state replacement
+  regulations; no text is copied from real filings. Regenerate with `make data`.
+generator: insurance_policy_rag.ingest.corpus_builder
+seed: 20261102
+documents:
+- doc_id: aur-va-horizon
+  title: Horizon Variable Annuity Prospectus
+  insurer_or_source: Aurelian Life Assurance Company
+  product: Horizon Variable Annuity
+  aliases:
+  - Horizon VA
+  jurisdiction: null
+  form_number: AUR-N4-879
+  effective_date: '2026-05-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/aur-va-horizon.pdf
+  pages: 6
+  url: synthetic://insurance-policy-rag/aur-va-horizon
+  sha256: 5e810eb4f7101fffdb3140e798b50c8ec1980706c59522ac0b1b3464b03024fe
+- doc_id: cor-va-summit
+  title: Summit Choice Variable Annuity Prospectus
+  insurer_or_source: Corvane Mutual Life Insurance Company
+  product: Summit Choice Variable Annuity
+  aliases:
+  - Summit Choice VA
+  jurisdiction: null
+  form_number: COR-N4-888
+  effective_date: '2026-06-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/cor-va-summit.pdf
+  pages: 6
+  url: synthetic://insurance-policy-rag/cor-va-summit
+  sha256: 7be1f1c0c406502437646bda6cf1a4e7ec08a0fd3cec70c9d76b32c3f5bec483
+- doc_id: hal-va-keystone
+  title: Keystone Flex Variable Annuity Prospectus
+  insurer_or_source: Halvorsen Life & Annuity Company
+  product: Keystone Flex Variable Annuity
+  aliases:
+  - Keystone Flex VA
+  jurisdiction: null
+  form_number: HAL-N4-563
+  effective_date: '2026-07-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/hal-va-keystone.pdf
+  pages: 5
+  url: synthetic://insurance-policy-rag/hal-va-keystone
+  sha256: 0c39adf20b9b18be9cbea7d3663c11f255202559ee521d85b0a676e3c5bf1a4d
+- doc_id: pel-va-lumen
+  title: Lumen Advisor Variable Annuity Prospectus
+  insurer_or_source: Pellucid Financial Life Insurance Company
+  product: Lumen Advisor Variable Annuity
+  aliases:
+  - Lumen Advisor VA
+  jurisdiction: null
+  form_number: PEL-N4-121
+  effective_date: '2026-08-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/pel-va-lumen.pdf
+  pages: 6
+  url: synthetic://insurance-policy-rag/pel-va-lumen
+  sha256: ca7ab7594cf868aad7b4c7050965b28078423ac0d5d50c283880a130eec562f8
+- doc_id: tes-va-tidewater
+  title: Tidewater Income Variable Annuity Prospectus
+  insurer_or_source: Tessaro Life Insurance Company
+  product: Tidewater Income Variable Annuity
+  aliases:
+  - Tidewater Income VA
+  jurisdiction: null
+  form_number: TES-N4-308
+  effective_date: '2026-09-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/tes-va-tidewater.pdf
+  pages: 6
+  url: synthetic://insurance-policy-rag/tes-va-tidewater
+  sha256: 0eb05d2044559b4ff0cc5481187b95658ed51af3543defca438bfa565bddeb25
+- doc_id: qui-va-granite
+  title: Granite Path Variable Annuity Prospectus
+  insurer_or_source: Quillon Annuity & Life Corporation
+  product: Granite Path Variable Annuity
+  aliases:
+  - Granite Path VA
+  jurisdiction: null
+  form_number: QUI-N4-667
+  effective_date: '2026-10-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/qui-va-granite.pdf
+  pages: 5
+  url: synthetic://insurance-policy-rag/qui-va-granite
+  sha256: 4e25be839cb69885c04e1b43fd87172d984517d2bb0221073fb5988c33a1ba09
+- doc_id: aur-va-evergreen
+  title: Evergreen Select Variable Annuity Prospectus
+  insurer_or_source: Aurelian Life Assurance Company
+  product: Evergreen Select Variable Annuity
+  aliases:
+  - Evergreen Select VA
+  jurisdiction: null
+  form_number: AUR-N4-509
+  effective_date: '2026-05-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/aur-va-evergreen.pdf
+  pages: 5
+  url: synthetic://insurance-policy-rag/aur-va-evergreen
+  sha256: a86cc5f68280ca99762517d31dd5b74bc8bba49b98bebd898b5e5e5fb3db7b6d
+- doc_id: cor-va-cobalt
+  title: Cobalt Retirement Variable Annuity Prospectus
+  insurer_or_source: Corvane Mutual Life Insurance Company
+  product: Cobalt Retirement Variable Annuity
+  aliases:
+  - Cobalt Retirement VA
+  jurisdiction: null
+  form_number: COR-N4-681
+  effective_date: '2026-06-01'
+  document_type: sec_form_n4_prospectus
+  family: variable_annuity
+  format: pdf
+  path: data/corpus/cor-va-cobalt.pdf
+  pages: 5
+  url: synthetic://insurance-policy-rag/cor-va-cobalt
+  sha256: f6adbd16e2253769452a5d81c8de5383c57cae49d65c0328030616bd4dcd7cf9
+- doc_id: hal-vul-atlas
+  title: Atlas Variable Universal Life Prospectus
+  insurer_or_source: Halvorsen Life & Annuity Company
+  product: Atlas Variable Universal Life
+  aliases:
+  - Atlas VUL
+  jurisdiction: null
+  form_number: HAL-N6-764
+  effective_date: '2026-07-01'
+  document_type: sec_form_n6_prospectus
+  family: vul
+  format: pdf
+  path: data/corpus/hal-vul-atlas.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/hal-vul-atlas
+  sha256: edd31855c92c42d36b7c86e67f1efc24e6882854ab92f0f655349e2e2af8a11b
+- doc_id: pel-vul-beacon
+  title: Beacon Survivorship Variable Universal Life Prospectus
+  insurer_or_source: Pellucid Financial Life Insurance Company
+  product: Beacon Survivorship Variable Universal Life
+  aliases:
+  - Beacon Survivorship VUL
+  - Beacon VUL
+  jurisdiction: null
+  form_number: PEL-N6-661
+  effective_date: '2026-08-01'
+  document_type: sec_form_n6_prospectus
+  family: vul
+  format: pdf
+  path: data/corpus/pel-vul-beacon.pdf
+  pages: 4
+  url: synthetic://insurance-policy-rag/pel-vul-beacon
+  sha256: c442f2f56a5fb18a8c0438fdc1c4d24637e73f4fa48369767d4a895926b7f158
+- doc_id: tes-vul-cascade
+  title: Cascade Variable Universal Life Prospectus
+  insurer_or_source: Tessaro Life Insurance Company
+  product: Cascade Variable Universal Life
+  aliases:
+  - Cascade VUL
+  jurisdiction: null
+  form_number: TES-N6-246
+  effective_date: '2026-09-01'
+  document_type: sec_form_n6_prospectus
+  family: vul
+  format: pdf
+  path: data/corpus/tes-vul-cascade.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/tes-vul-cascade
+  sha256: 59a6c927c0633475153a79c6ff94e0728b6ffee3e9698342c54480468a8e8c50
+- doc_id: qui-vul-orion
+  title: Orion Accumulator Variable Universal Life Prospectus
+  insurer_or_source: Quillon Annuity & Life Corporation
+  product: Orion Accumulator Variable Universal Life
+  aliases:
+  - Orion Accumulator VUL
+  - Orion VUL
+  jurisdiction: null
+  form_number: QUI-N6-773
+  effective_date: '2026-10-01'
+  document_type: sec_form_n6_prospectus
+  family: vul
+  format: pdf
+  path: data/corpus/qui-vul-orion.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/qui-vul-orion
+  sha256: 0025f5f8974a1e2a29ee9e301a046b31ea9aa6066f2c6b815c4305db1886a260
+- doc_id: aur-fa-steadyrate
+  title: SteadyRate 5 Fixed Annuity Specimen Contract
+  insurer_or_source: Aurelian Life Assurance Company
+  product: SteadyRate 5 Fixed Annuity
+  aliases:
+  - SteadyRate 5
+  jurisdiction: null
+  form_number: AUR-FA-2956
+  effective_date: '2026-06-01'
+  document_type: specimen_contract
+  family: fixed_annuity
+  format: pdf
+  path: data/corpus/aur-fa-steadyrate.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/aur-fa-steadyrate
+  sha256: c40687da662bd105a05b816ea1688240181e63bc248ae2a3d99a2cc7ffd18a9a
+- doc_id: cor-fa-anchor
+  title: Anchor MYGA 7 Annuity Specimen Contract
+  insurer_or_source: Corvane Mutual Life Insurance Company
+  product: Anchor MYGA 7 Annuity
+  aliases:
+  - Anchor MYGA 7
+  - Anchor MYGA
+  jurisdiction: null
+  form_number: COR-FA-4973
+  effective_date: '2026-07-01'
+  document_type: specimen_contract
+  family: fixed_annuity
+  format: pdf
+  path: data/corpus/cor-fa-anchor.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/cor-fa-anchor
+  sha256: ae1fb8b8a2bc97f643ccb39182f5090f6fcdd4a3e9cbd6117175de606009d75d
+- doc_id: hal-fa-bastion
+  title: Bastion Guaranteed Annuity Specimen Contract
+  insurer_or_source: Halvorsen Life & Annuity Company
+  product: Bastion Guaranteed Annuity
+  aliases:
+  - Bastion Annuity
+  jurisdiction: null
+  form_number: HAL-FA-6287
+  effective_date: '2026-08-01'
+  document_type: specimen_contract
+  family: fixed_annuity
+  format: pdf
+  path: data/corpus/hal-fa-bastion.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/hal-fa-bastion
+  sha256: 8a2b86d3ec7a82159851ea4ce331ee541b014977498eb5e2bf36416a15ff09eb
+- doc_id: pel-fa-prism
+  title: Prism Fixed Deferred Annuity Specimen Contract
+  insurer_or_source: Pellucid Financial Life Insurance Company
+  product: Prism Fixed Deferred Annuity
+  aliases:
+  - Prism Fixed Annuity
+  jurisdiction: null
+  form_number: PEL-FA-3267
+  effective_date: '2026-09-01'
+  document_type: specimen_contract
+  family: fixed_annuity
+  format: pdf
+  path: data/corpus/pel-fa-prism.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/pel-fa-prism
+  sha256: 7ef01f1602dfac83be0c3155e3855f593fd6a8b4b9e3fe5f3dacef5db005f4e0
+- doc_id: tes-fa-lantern
+  title: Lantern MYGA 5 Annuity Specimen Contract
+  insurer_or_source: Tessaro Life Insurance Company
+  product: Lantern MYGA 5 Annuity
+  aliases:
+  - Lantern MYGA 5
+  - Lantern MYGA
+  jurisdiction: null
+  form_number: TES-FA-8511
+  effective_date: '2026-10-01'
+  document_type: specimen_contract
+  family: fixed_annuity
+  format: pdf
+  path: data/corpus/tes-fa-lantern.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/tes-fa-lantern
+  sha256: 59ba7421cdc36a0dafa34a3e6360626471aad626a2bb3db2dce5116e62c3233c
+- doc_id: qui-fa-ridgeline
+  title: Ridgeline Fixed Annuity Specimen Contract
+  insurer_or_source: Quillon Annuity & Life Corporation
+  product: Ridgeline Fixed Annuity
+  aliases:
+  - Ridgeline Annuity
+  jurisdiction: null
+  form_number: QUI-FA-4580
+  effective_date: '2026-05-01'
+  document_type: specimen_contract
+  family: fixed_annuity
+  format: pdf
+  path: data/corpus/qui-fa-ridgeline.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/qui-fa-ridgeline
+  sha256: 1d739a3c61f7c9751bf8b3565d8ec153677c87d99c0a1a07faedc76de0c8ec0f
+- doc_id: aur-tl-sentinel
+  title: Sentinel Term 20 Specimen Policy
+  insurer_or_source: Aurelian Life Assurance Company
+  product: Sentinel Term 20
+  aliases:
+  - Sentinel Term
+  jurisdiction: null
+  form_number: AUR-TL-7801
+  effective_date: '2026-08-01'
+  document_type: specimen_policy
+  family: term_life
+  format: pdf
+  path: data/corpus/aur-tl-sentinel.pdf
+  pages: 2
+  url: synthetic://insurance-policy-rag/aur-tl-sentinel
+  sha256: c58fb27af2a48c5894e1b37d6305851f09b5d2334fff59b31bb2d8aa10f42103
+- doc_id: hal-tl-compass
+  title: Compass Term 30 Specimen Policy
+  insurer_or_source: Halvorsen Life & Annuity Company
+  product: Compass Term 30
+  aliases:
+  - Compass Term
+  jurisdiction: null
+  form_number: HAL-TL-1072
+  effective_date: '2026-09-01'
+  document_type: specimen_policy
+  family: term_life
+  format: pdf
+  path: data/corpus/hal-tl-compass.pdf
+  pages: 2
+  url: synthetic://insurance-policy-rag/hal-tl-compass
+  sha256: f990fad4a377a43fafb5980cc16970c803801c57621ea2a7d4b7e74d9bfcb462
+- doc_id: tes-tl-bridgeway
+  title: Bridgeway Term 10 Specimen Policy
+  insurer_or_source: Tessaro Life Insurance Company
+  product: Bridgeway Term 10
+  aliases:
+  - Bridgeway Term
+  jurisdiction: null
+  form_number: TES-TL-9946
+  effective_date: '2026-10-01'
+  document_type: specimen_policy
+  family: term_life
+  format: pdf
+  path: data/corpus/tes-tl-bridgeway.pdf
+  pages: 2
+  url: synthetic://insurance-policy-rag/tes-tl-bridgeway
+  sha256: 32b1f6886cd0beda881b0b63f3c2a9a82a5eb475cb52a1bb367e55b70de876b1
+- doc_id: cor-wl-heritage
+  title: Heritage Whole Life Specimen Policy
+  insurer_or_source: Corvane Mutual Life Insurance Company
+  product: Heritage Whole Life
+  aliases: []
+  jurisdiction: null
+  form_number: COR-WL-5509
+  effective_date: '2026-05-01'
+  document_type: specimen_policy
+  family: whole_life
+  format: pdf
+  path: data/corpus/cor-wl-heritage.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/cor-wl-heritage
+  sha256: 47672a96da89eb8c101f78d6cdcb8e0d9a8d5455d378666278fef2411257cb28
+- doc_id: qui-wl-foundation
+  title: Foundation Whole Life Specimen Policy
+  insurer_or_source: Quillon Annuity & Life Corporation
+  product: Foundation Whole Life
+  aliases: []
+  jurisdiction: null
+  form_number: QUI-WL-2213
+  effective_date: '2026-06-01'
+  document_type: specimen_policy
+  family: whole_life
+  format: pdf
+  path: data/corpus/qui-wl-foundation.pdf
+  pages: 2
+  url: synthetic://insurance-policy-rag/qui-wl-foundation
+  sha256: 7a1c3ee2210862536b754c66d97a7a8ec0110bbcf1f970cc1f7715d0d1a0836d
+- doc_id: pel-ul-legacy
+  title: Legacy Universal Life Specimen Policy
+  insurer_or_source: Pellucid Financial Life Insurance Company
+  product: Legacy Universal Life
+  aliases:
+  - Legacy UL
+  jurisdiction: null
+  form_number: PEL-UL-9513
+  effective_date: '2026-07-01'
+  document_type: specimen_policy
+  family: universal_life
+  format: pdf
+  path: data/corpus/pel-ul-legacy.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/pel-ul-legacy
+  sha256: 9c1be2b121878f3261e02855192c29d621fdaf75c3588a439d6fffc624cb70ba
+- doc_id: aur-ul-pinnacle
+  title: Pinnacle Guaranteed Universal Life Specimen Policy
+  insurer_or_source: Aurelian Life Assurance Company
+  product: Pinnacle Guaranteed Universal Life
+  aliases:
+  - Pinnacle GUL
+  - Pinnacle Guaranteed UL
+  jurisdiction: null
+  form_number: AUR-UL-1770
+  effective_date: '2026-08-01'
+  document_type: specimen_policy
+  family: universal_life
+  format: pdf
+  path: data/corpus/aur-ul-pinnacle.pdf
+  pages: 3
+  url: synthetic://insurance-policy-rag/aur-ul-pinnacle
+  sha256: c6b6fccd49d9030f25ad85140cd16ab72a00ca5bf2e79561b3f381e6ab1c10bb
+- doc_id: guide-fixed-annuity
+  title: Buyer's Guide to Fixed Deferred Annuities
+  insurer_or_source: Consumer Insurance Education Council
+  product: null
+  aliases:
+  - Fixed Annuity Buyer's Guide
+  jurisdiction: null
+  form_number: CIEC-BG-10
+  effective_date: '2026-05-01'
+  document_type: buyers_guide
+  family: guide
+  format: md
+  path: data/corpus/guide-fixed-annuity.md
+  pages: 3
+  url: synthetic://insurance-policy-rag/guide-fixed-annuity
+  sha256: db4acae1d793ead88ab5075686784f27405ef50358e7d75ce8595ff73996b721
+- doc_id: guide-variable-annuity
+  title: Buyer's Guide to Variable Annuities
+  insurer_or_source: Consumer Insurance Education Council
+  product: null
+  aliases:
+  - Variable Annuity Buyer's Guide
+  jurisdiction: null
+  form_number: CIEC-BG-11
+  effective_date: '2026-06-01'
+  document_type: buyers_guide
+  family: guide
+  format: md
+  path: data/corpus/guide-variable-annuity.md
+  pages: 3
+  url: synthetic://insurance-policy-rag/guide-variable-annuity
+  sha256: a014c6efc9f2ff0defdc208e1611b11831e3dcc187cbe70518d6e2e41e72737d
+- doc_id: guide-life-insurance
+  title: Life Insurance Buyer's Guide
+  insurer_or_source: Consumer Insurance Education Council
+  product: null
+  aliases:
+  - Life Insurance Guide
+  jurisdiction: null
+  form_number: CIEC-BG-12
+  effective_date: '2026-07-01'
+  document_type: buyers_guide
+  family: guide
+  format: md
+  path: data/corpus/guide-life-insurance.md
+  pages: 3
+  url: synthetic://insurance-policy-rag/guide-life-insurance
+  sha256: 53665b28df9c7e859b388c1b7b9ec1d8598aba6ff206a9306b2e1726408a7cf3
+- doc_id: reg-aldervale-replacement
+  title: 'State of Aldervale Regulation 47-12: Replacement of Life Insurance and Annuities'
+  insurer_or_source: Aldervale Department of Insurance
+  product: null
+  aliases:
+  - Aldervale Regulation 47-12
+  - Aldervale replacement regulation
+  jurisdiction: Aldervale
+  form_number: Regulation 47-12
+  effective_date: '2026-09-01'
+  document_type: state_regulation
+  family: regulation
+  format: md
+  path: data/corpus/reg-aldervale-replacement.md
+  pages: 3
+  url: synthetic://insurance-policy-rag/reg-aldervale-replacement
+  sha256: 3ea9ad81caa0e8c6a9a7d1f433372d6c938a9e9106b2fcd1bfb6049deaa9fe9d
+- doc_id: reg-brightwater-free-look
+  title: 'State of Brightwater Rule 12-104: Free Look Periods for Life Insurance and Annuities'
+  insurer_or_source: Brightwater Office of the Insurance Commissioner
+  product: null
+  aliases:
+  - Brightwater Rule 12-104
+  - Brightwater free look rule
+  jurisdiction: Brightwater
+  form_number: Rule 12-104
+  effective_date: '2026-10-01'
+  document_type: state_regulation
+  family: regulation
+  format: md
+  path: data/corpus/reg-brightwater-free-look.md
+  pages: 3
+  url: synthetic://insurance-policy-rag/reg-brightwater-free-look
+  sha256: bf0b43ef71e48c50a7d85b905599f663c8ae047a78392791a5ee3ac1f51b46d7
+- doc_id: reg-cedarplains-replacement
+  title: 'State of Cedar Plains Rule 211: Annuity Replacement and Suitability'
+  insurer_or_source: Cedar Plains Insurance Division
+  product: null
+  aliases:
+  - Cedar Plains Rule 211
+  jurisdiction: Cedar Plains
+  form_number: Rule 211
+  effective_date: '2026-05-01'
+  document_type: state_regulation
+  family: regulation
+  format: md
+  path: data/corpus/reg-cedarplains-replacement.md
+  pages: 3
+  url: synthetic://insurance-policy-rag/reg-cedarplains-replacement
+  sha256: be3b2f613b957433fbe73b5a6c112ea53fdbd6d92ed5775f5c10677d66ca5525
+- doc_id: reg-dunmore-replacement
+  title: 'Commonwealth of Dunmore Regulation 9: Life Insurance and Annuity Replacements'
+  insurer_or_source: Dunmore Bureau of Insurance
+  product: null
+  aliases:
+  - Dunmore Regulation 9
+  jurisdiction: Dunmore
+  form_number: Regulation 9
+  effective_date: '2026-06-01'
+  document_type: state_regulation
+  family: regulation
+  format: md
+  path: data/corpus/reg-dunmore-replacement.md
+  pages: 3
+  url: synthetic://insurance-policy-rag/reg-dunmore-replacement
+  sha256: 95e932408862f413abf63370c5b098df237243606e40b4cccbee498fd84d1734
+- doc_id: aur-sup-horizon-glwb
+  title: Horizon Variable Annuity GLWB Rider Supplement
+  insurer_or_source: Aurelian Life Assurance Company
+  product: Horizon Variable Annuity
+  aliases:
+  - Horizon VA
+  jurisdiction: null
+  form_number: AUR-SUP-390
+  effective_date: '2026-10-01'
+  document_type: rider_supplement
+  family: supplement
+  format: md
+  path: data/corpus/aur-sup-horizon-glwb.md
+  pages: 2
+  url: synthetic://insurance-policy-rag/aur-sup-horizon-glwb
+  sha256: 6edb93006aac8785ef5c3167dc2d39b4414fa63dcecf340e69b85673c1063d04
+- doc_id: cor-sup-summit-riders
+  title: Summit Choice Variable Annuity Death Benefit Rider Supplement
+  insurer_or_source: Corvane Mutual Life Insurance Company
+  product: Summit Choice Variable Annuity
+  aliases:
+  - Summit Choice VA
+  jurisdiction: null
+  form_number: COR-SUP-719
+  effective_date: '2026-05-01'
+  document_type: rider_supplement
+  family: supplement
+  format: md
+  path: data/corpus/cor-sup-summit-riders.md
+  pages: 1
+  url: synthetic://insurance-policy-rag/cor-sup-summit-riders
+  sha256: d675610d6c6ed3d84bac160d436a5b08bcb9247cb71eb45385fdee462be58e51
+- doc_id: hal-sup-atlas-riders
+  title: Atlas Variable Universal Life Supplemental Rider Schedule
+  insurer_or_source: Halvorsen Life & Annuity Company
+  product: Atlas Variable Universal Life
+  aliases:
+  - Atlas VUL
+  jurisdiction: null
+  form_number: HAL-SUP-371
+  effective_date: '2026-06-01'
+  document_type: rider_supplement
+  family: supplement
+  format: md
+  path: data/corpus/hal-sup-atlas-riders.md
+  pages: 1
+  url: synthetic://insurance-policy-rag/hal-sup-atlas-riders
+  sha256: d64dd5d0164fcd0da676c8157668e10067b96b16066681a83880ee9296c3d25e
