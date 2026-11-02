@@ -22,6 +22,7 @@ from insurance_policy_rag.text import (
     STOPWORDS,
     content_terms,
     normalize_numbers,
+    split_sentences,
     stem,
 )
 
@@ -247,6 +248,12 @@ def _make_sub(text: str, subject: Mention | None, lexicon: EntityLexicon) -> Sub
 
 def analyze(question: str, lexicon: EntityLexicon) -> QueryAnalysis:
     q = " ".join(question.split())
+    # Multi-sentence input ("I am ... . What is ...?"): analyse the last question sentence only,
+    # so personal preambles do not become attribute terms.
+    sentences = split_sentences(q)
+    asks = [s for s in sentences if s.endswith("?")]
+    if len(sentences) > 1 and asks:
+        q = asks[-1]
     premise: str | None = None
     main = q
     if m := _PREMISE.match(q):

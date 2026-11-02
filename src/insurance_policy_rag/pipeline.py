@@ -11,6 +11,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
+from insurance_policy_rag.audit.logger import AuditLogger
 from insurance_policy_rag.config import Settings, get_settings
 from insurance_policy_rag.generate.schema import (
     ABSTAIN_MESSAGE,
@@ -67,6 +68,7 @@ class RagPipeline:
         settings: Settings | None = None,
         verifier: Verifier | None = None,
         threshold: float | None = None,
+        audit: AuditLogger | None = None,
     ) -> None:
         self.retriever = retriever
         self.settings = settings or get_settings()
@@ -75,6 +77,7 @@ class RagPipeline:
         )
         self.verifier = verifier or Verifier(retriever)
         self.threshold = threshold if threshold is not None else resolve_threshold(self.settings)
+        self.audit = audit
 
     def analyze(self, question: str) -> QueryAnalysis:
         return analyze(question, self.retriever.lexicon)
@@ -84,6 +87,17 @@ class RagPipeline:
         question: str,
         verify: bool | None = None,
         options: VerificationOptions | None = None,
+    ) -> PipelineResponse:
+        resp = self._answer(question, verify, options)
+        if self.audit is not None:
+            self.audit.record(resp)
+        return resp
+
+    def _answer(
+        self,
+        question: str,
+        verify: bool | None,
+        options: VerificationOptions | None,
     ) -> PipelineResponse:
         start = time.perf_counter()
         analysis = self.analyze(question)
