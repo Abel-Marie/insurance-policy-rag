@@ -115,3 +115,130 @@ inspecting failures. The first round of inspection looked at both splits before 
 discipline was adopted; after that, only dev failures were inspected. The template-generated
 test set shares phrasing families with dev, so treat the test answer accuracy as optimistic.
 The abstention threshold introduced in Phase 2 is tuned strictly on dev.
+
+---
+
+## 2026-11-02 — v1.0.0: claim verification, false-premise correction, dev-tuned abstention
+
+### What changed
+
+- **Claim verification:** answer sentences are split into atomic claims and each claim is scored
+  against the passage it cites by a rule-based *lexical* entailment scorer (entity consistency,
+  numbers co-occurring in one evidence unit, content coverage, polarity). Not an NLI model; an NLI
+  cross-encoder and a cross-family LLM-judge fallback share the interface but were not run.
+- **False-premise check:** "Since/Given that/Because …" clauses are checked against retrieved
+  evidence; a contradicted premise produces a cited correction.
+- **Abstention gate:** confidence = minimum over sub-questions of the IDF-weighted alignment
+  between the question's attribute terms and the evidence the verified sentences cite.
+- **Threshold tuned on dev only:** sweeping 0.00–1.00 in steps of 0.02 on dev (pre-gate verified
+  answers), abstention F1 peaks at **τ = 0.42** (dev F1 0.880, precision 0.880, recall 0.880,
+  coverage 0.750). τ was frozen before any test-split run of the gated configuration.
+
+### Verification OFF vs ON (test split, n = 100)
+
+| Metric | OFF (baseline) | + claim verification | + premise check | + gate (shipped) |
+|---|---|---|---|---|
+| Answer accuracy (answerable, n = 65) | 0.985 | 0.985 | 0.985 | 0.923 |
+| Coverage | 0.940 | 0.920 | 0.920 | 0.780 |
+| Abstention precision | 1.000 | 1.000 | 1.000 | 0.727 |
+| Abstention recall (unanswerable + advice, n = 25) | 0.240 | 0.320 | 0.320 | 0.640 |
+| False-premise correction (n = 10) | 0.000 | 0.000 | 0.800 | 0.800 |
+| Unsupported claim rate | 0.008 (1/128) | 0.000 (0/125) | 0.000 | 0.000 (0/113) |
+| Error rate among answered | 0.319 | 0.304 | 0.217 | 0.128 |
+| Citation doc precision / page accuracy | 1.000 / 0.985 | 1.000 / 0.985 | 1.000 / 0.985 | 1.000 / 0.983 |
+
+Dev (n = 100), OFF → ON: abstention recall 0.32 → 0.88, false-premise correction 0.0 → 0.7,
+error rate among answered 0.278 → 0.040, answer accuracy 1.000 → 1.000, coverage 0.90 → 0.75.
+
+Reading the table honestly:
+
+- **The unsupported-claim numbers are small because the default generator is extractive.** It
+  copies sentences and table rows, so its only route to an unsupported claim is misattribution
+  (stating one product's value as another's). On test that happened once (1 of 128 claims); the
+  verifier removed it. The verifier's value on generators that paraphrase is measured separately
+  below (stress test) and in a unit test where a mocked LLM states "9%" instead of "6%" and the
+  claim is pruned — neither is a benchmark of a real LLM.
+- **Most of the gain comes from the premise check and the gate.** Premise checking takes false
+  premise correction from 0 to 0.80 with no false alarms on the 7 test questions that carry
+  *true* premises. The gate doubles abstention recall (0.32 → 0.64) and cuts the error rate among
+  answered questions from 0.304 to 0.128.
+- **The price is real:** 5 of 20 single-fact test questions are now refused (answer accuracy
+  0.985 → 0.923; abstention precision 1.000 → 0.727).
+- **Dev → test gap.** The same τ gives abstention recall 0.88 on dev but 0.64 on test. Dev has only
+  25 should-abstain questions, so the tuned threshold is noisy; the test number is the one to
+  quote.
+
+### Coverage vs error (test; gate threshold swept)
+
+| τ | Gate on verified answers: coverage / error among answered | Gate on unverified answers |
+|---|---|---|
+| 0.00 | 0.92 / 0.217 | 0.94 / 0.319 |
+| 0.42 (dev-tuned) | 0.78 / 0.128 | 0.72 / 0.167 |
+| 0.70 | 0.61 / 0.016 | 0.54 / 0.037 |
+
+For τ between 0.20 and 0.96 the verified pipeline answers more questions *and* makes fewer errors
+than the same gate applied to unverified answers. Below 0.20 it answers 1–2 fewer questions
+(pruned claims) at a much lower error rate (0.217 vs 0.319 at τ = 0); at τ ≥ 0.98 the unverified
+variant reaches zero errors at 36% coverage versus 2.2% errors at 45% coverage
+(`evals/results/coverage_vs_error_test.svg`, `coverage_curve_test.json`).
+
+### Verifier stress test (test-split gold evidence)
+
+True claims were built from the gold evidence of every answerable / false-premise test question,
+then corrupted. Each was judged against its gold section.
+
+| Claim | n | Rejected |
+|---|---|---|
+| True claim (false alarm) | 98 | 0.000 |
+| Number changed | 88 | 0.977 |
+| Product swapped | 92 | 1.000 |
+| Negation inserted | 38 | 0.921 |
+
+Misses are instructive:
+
+- "Surrender Charge Schedule for the Granite Path VA: Contract Year 6, Surrender Charge 4%" is
+  accepted because a *different* row (`| 4 | 6% |`) contains the same two numbers. The numeric
+  check matches number sets per row, not which column a number belongs to.
+- Inserting "not" into a sentence that already contains a negation cue ("… without charge")
+  passes the polarity check, which only compares the presence of negation cues.
+
+A first run of this harness reported a 10% false-alarm rate; that was a harness bug (for
+cross-document questions it phrased the second product's fact about the first product). Fixed
+before release; the numbers above are from the fixed harness.
+
+### Latency (local_grounded, test questions, median of 3 interleaved runs after warm-up)
+
+| Verification | p50 | p95 |
+|---|---|---|
+| OFF | 14.0 ms | 35.0 ms |
+| ON | 15.4 ms | 36.1 ms |
+
+Machine-dependent (Windows 11 laptop, single process). Live providers (Anthropic, Azure OpenAI,
+Bedrock) are implemented and tested with mocked clients only — no latency or faithfulness numbers
+exist for them in this repository.
+
+### Failure cases (shipped configuration, test)
+
+- **False abstentions (5 single-fact questions).** Two accelerated-death-benefit questions and two
+  "by which birthday must annuity payments begin" questions score 0.38 confidence: several
+  question words have no exact counterpart in the (correct) evidence — "terminally ill" and
+  "percentage" vs "terminal illness … up to 50%", "payments begin" vs "latest Annuity Commencement
+  Date". The lexical alignment that drives the gate has no notion of paraphrase. The fifth is the Bridgeway Term 10 issue-age
+  question the generator already got wrong in v0.1.0.
+- **Unanswerable questions still answered (9 of 20).** Three nonexistent products ("Cobalt
+  Retirement Variable Annuity Select II", "Pellucid Indexed Annuity", "Tessaro Term 25") are
+  linked to real ones. Three absent riders are answered from the right product's rider table with
+  the wrong row: two "Annual Step-Up Death Benefit charge" questions get the Return of Premium row
+  (confidence 0.69 — "death benefit … annual charge" matches), one GLWB-charge question likewise.
+  Three "absent everywhere" questions pass the gate: two "last year's portfolio return" questions
+  answered with the fund list, and a cost-of-insurance-rate question answered with a surrender
+  charge row.
+- **False premises missed (2 of 10).** "Policy loans under the Foundation Whole Life charge no
+  interest" is flagged, but the correction cites a sentence about loans exceeding cash value instead
+  of the 5.00% rate; "contested for five years" ends in an abstention instead of a correction.
+
+### What would change these numbers
+
+A neural embedder / cross-encoder / NLI model (adapters exist), a real-filings corpus, and an
+LLM generator would all move results; none was run here. The lexical verifier's blind spots
+(column-blind numbers, compound negation) are the first thing an NLI model should be measured on.

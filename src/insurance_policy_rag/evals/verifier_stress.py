@@ -75,8 +75,18 @@ def run_verifier_stress(
     for q in questions:
         if q["expected"] not in ("answer", "correct_premise"):
             continue
-        subject = analyze(q["question"], lex).subject
+        mentions = analyze(q["question"], lex).mentions
         for g in q["gold"]:
+            # Phrase the claim about the entity that owns this gold document (matters for
+            # cross-document questions, which name two products).
+            subject = next(
+                (
+                    m
+                    for m in mentions
+                    if g["doc_id"] in m.entity.doc_ids and m.entity.kind != "insurer"
+                ),
+                None,
+            )
             fact = truth[g["doc_id"]]["facts"][g["fact"]]
             anchor = fact["anchors"][0]
             parent = next(

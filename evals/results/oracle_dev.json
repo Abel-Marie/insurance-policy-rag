@@ -12,14 +12,18 @@
   "false_premise_correction_rate": 0.0,
   "true_premise_false_alarm_rate": 0.0,
   "unsupported_sentence_rate": 0.0,
-  "unsupported_claim_rate": null,
+  "unsupported_claim_rate": 0.0,
   "n_sentences": 94,
-  "n_claims": 0,
+  "n_claims": 109,
+  "verifier_claims_checked": 0,
+  "verifier_rejected_gt_unsupported": 0,
+  "verifier_rejected_gt_supported": 0,
+  "verifier_accepted_gt_unsupported": 0,
   "answered_error_rate": 0.1333,
   "citation_doc_precision": 1.0,
   "citation_page_accuracy": 1.0,
-  "latency_ms_p50": 0.58,
-  "latency_ms_p95": 3.18,
+  "latency_ms_p50": 0.89,
+  "latency_ms_p95": 5.76,
   "by_category": {
    "single_fact": {
     "n": 20,
@@ -74,6 +78,7 @@
    "sentences": [
     {
      "text": "Under the Pinnacle Guaranteed Universal Life, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-ul-pinnacle",
@@ -85,10 +90,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Pinnacle Guaranteed Universal Life, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.8005999843589962,
+   "confidence": 1.0,
+   "latency_ms": 1.0349999647587538,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -106,6 +119,7 @@
    "sentences": [
     {
      "text": "Under the Legacy Universal Life, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-ul-legacy",
@@ -117,10 +131,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Legacy Universal Life, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.48479996621608734,
+   "confidence": 1.0,
+   "latency_ms": 0.6912000244483352,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -138,6 +160,7 @@
    "sentences": [
     {
      "text": "Annuity payments must begin no later than the Anchor MYGA 7 Annuity Contract Anniversary following the Annuitant's 100th birthday.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-fa-anchor",
@@ -149,10 +172,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Annuity payments must begin no later than the Anchor MYGA 7 Annuity Contract Anniversary following the Annuitant's 100th birthday.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5732999998144805,
+   "confidence": 0.6884,
+   "latency_ms": 0.9048000210896134,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -170,6 +201,7 @@
    "sentences": [
     {
      "text": "You may cancel the Summit Choice Variable Annuity Contract within 10 days after you receive it by returning it to our Annuity Service Office or to the financial professional who sold it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-summit",
@@ -181,10 +213,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "You may cancel the Summit Choice Variable Annuity Contract within 10 days after you receive it by returning it to our Annuity Service Office or to the financial professional who sold it.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5985000170767307,
+   "confidence": 0.9029,
+   "latency_ms": 0.8866999996826053,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -202,6 +242,7 @@
    "sentences": [
     {
      "text": "Under the Keystone Flex Variable Annuity, we also deduct an annual contract fee of $30 on each Contract Anniversary and upon full surrender.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-va-keystone",
@@ -213,10 +254,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Keystone Flex Variable Annuity, we also deduct an annual contract fee of $30 on each Contract Anniversary and upon full surrender.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.9236999903805554,
+   "confidence": 1.0,
+   "latency_ms": 1.2925000046379864,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -234,6 +283,7 @@
    "sentences": [
     {
      "text": "Under the Orion Accumulator Variable Universal Life, No-Lapse Guarantee. The Policy will not lapse during the first 15 Policy Years if the cumulative premiums paid, less withdrawals and loans, at least equal the cumulative no-lapse guarantee premium.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-vul-orion",
@@ -245,10 +295,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Orion Accumulator Variable Universal Life, no-Lapse Guarantee. The Policy will not lapse during the first 15 Policy Years if the cumulative premiums paid, less withdrawals and loans, at least equal the cumulative no-lapse guarantee premium.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.6306000286713243,
+   "confidence": 0.5217,
+   "latency_ms": 0.9899999713525176,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -266,6 +324,7 @@
    "sentences": [
     {
      "text": "Under the Tidewater Income Variable Annuity, the minimum initial Purchase Payment is $15,000.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -277,10 +336,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Tidewater Income Variable Annuity, the minimum initial Purchase Payment is $15,000.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.46989996917545795,
+   "confidence": 1.0,
+   "latency_ms": 0.7006999803707004,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -298,6 +365,7 @@
    "sentences": [
     {
      "text": "We waive the annual contract fee if the Granite Path VA Contract Value is at least $100,000 on the Contract Anniversary.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-va-granite",
@@ -309,10 +377,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "We waive the annual contract fee if the Granite Path VA Contract Value is at least $100,000 on the Contract Anniversary.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.7831999682821333,
+   "confidence": 0.4521,
+   "latency_ms": 0.7392999832518399,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -330,6 +406,7 @@
    "sentences": [
     {
      "text": "Under the Lumen Advisor Variable Annuity, Nursing Home Waiver. We will waive the surrender charge if the Owner is confined to a qualified nursing facility for at least 180 consecutive days that begin after the first Contract Year.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-va-lumen",
@@ -341,10 +418,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Lumen Advisor Variable Annuity, nursing Home Waiver. We will waive the surrender charge if the Owner is confined to a qualified nursing facility for at least 180 consecutive days that begin after the first Contract Year.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.4913000050000846,
+   "confidence": 1.0,
+   "latency_ms": 2.0944999996572733,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -362,6 +447,7 @@
    "sentences": [
     {
      "text": "Under the Horizon Variable Annuity, the minimum initial Purchase Payment is $15,000.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-horizon",
@@ -373,10 +459,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Horizon Variable Annuity, the minimum initial Purchase Payment is $15,000.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.46359997941181064,
+   "confidence": 1.0,
+   "latency_ms": 0.7193000055849552,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -394,6 +488,7 @@
    "sentences": [
     {
      "text": "The Owner may return the Bridgeway Term 10 policy within 20 days after receiving it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-tl-bridgeway",
@@ -405,10 +500,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "The Owner may return the Bridgeway Term 10 policy within 20 days after receiving it.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.2793999738059938,
+   "confidence": 0.7,
+   "latency_ms": 0.4259999841451645,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -426,6 +529,7 @@
    "sentences": [
     {
      "text": "Transaction and Annual Contract Expenses for the Keystone Flex Variable Annuity: Expense Transfer Fee (after 15 free transfers per year), Amount $15.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-va-keystone",
@@ -437,10 +541,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Transaction and Annual Contract Expenses for the Keystone Flex Variable Annuity: Expense Transfer Fee (after 15 free transfers per year), Amount $15.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.8222999749705195,
+   "confidence": 0.5373,
+   "latency_ms": 1.6589000006206334,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -458,6 +570,7 @@
    "sentences": [
     {
      "text": "The Owner may return the Sentinel Term 20 policy within 30 days after receiving it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-tl-sentinel",
@@ -469,10 +582,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "The Owner may return the Sentinel Term 20 policy within 30 days after receiving it.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.34660001983866096,
+   "confidence": 0.7721,
+   "latency_ms": 0.9138000314123929,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -490,6 +611,7 @@
    "sentences": [
     {
      "text": "We will not issue the Beacon Survivorship Variable Universal Life Policy if the younger Insured is older than age 75 on the Policy Date.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-vul-beacon",
@@ -501,10 +623,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "We will not issue the Beacon Survivorship Variable Universal Life Policy if the younger Insured is older than age 75 on the Policy Date.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5320999771356583,
+   "confidence": 0.6174,
+   "latency_ms": 0.9177000029012561,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -522,6 +652,7 @@
    "sentences": [
     {
      "text": "We will not issue the Granite Path VA Contract if the Owner or Annuitant is older than age 90 on the Contract Date.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-va-granite",
@@ -533,10 +664,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "We will not issue the Granite Path VA Contract if the Owner or Annuitant is older than age 90 on the Contract Date.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.4768000217154622,
+   "confidence": 0.6174,
+   "latency_ms": 0.6841000285930932,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -554,6 +693,7 @@
    "sentences": [
     {
      "text": "Conversion must occur before the Compass Term 30 Policy Anniversary nearest the Insured's 70th birthday and before the end of the level premium period.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-tl-compass",
@@ -565,10 +705,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Conversion must occur before the Compass Term 30 Policy Anniversary nearest the Insured's 70th birthday and before the end of the level premium period.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.577300030272454,
+   "confidence": 0.4569,
+   "latency_ms": 0.8944000001065433,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -586,6 +734,7 @@
    "sentences": [
     {
      "text": "According to the Brightwater free look rule, each insurer shall maintain evidence of compliance with this rule, including signed replacement notices, for 7 years after the policy or contract is issued.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "reg-brightwater-free-look",
@@ -597,10 +746,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "According to the Brightwater free look rule, each insurer shall maintain evidence of compliance with this rule, including signed replacement notices, for 7 years after the policy or contract is issued.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.2612000098451972,
+   "confidence": 0.5818,
+   "latency_ms": 0.39489998016506433,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -618,6 +775,7 @@
    "sentences": [
     {
      "text": "According to the Fixed Annuity Buyer's Guide, most states require a free look period of at least 15 days, during which you can cancel the contract and receive a refund.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "guide-fixed-annuity",
@@ -629,10 +787,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "According to the Fixed Annuity Buyer's Guide, most states require a free look period of at least 15 days, during which you can cancel the contract and receive a refund.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.36839995300397277,
+   "confidence": 1.0,
+   "latency_ms": 0.5160000291652977,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -650,6 +816,7 @@
    "sentences": [
     {
      "text": "Under the Legacy Universal Life, if the Insured dies by suicide, while sane or insane, within two (2) years from the Date of Issue, our liability is limited to the premiums paid.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-ul-legacy",
@@ -661,10 +828,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Legacy Universal Life, 2.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Under the Legacy Universal Life, if the Insured dies by suicide, while sane or insane, within two years from the Date of Issue, our liability is limited to the premiums paid.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.2820999943651259,
+   "confidence": 0.441,
+   "latency_ms": 0.34829997457563877,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -682,6 +862,7 @@
    "sentences": [
     {
      "text": "If the Compass Term policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-tl-compass",
@@ -693,10 +874,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "If the Compass Term policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.6305000279098749,
+   "confidence": 1.0,
+   "latency_ms": 0.7111000013537705,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -714,6 +903,7 @@
    "sentences": [
     {
      "text": "Optional Rider Charges for the Tidewater Income Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%, Maximum Annual Charge 1.75%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -725,10 +915,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Optional Rider Charges for the Tidewater Income Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Optional Rider Charges for the Tidewater Income Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Maximum Annual Charge 1.75%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 2.4076999980024993,
+   "confidence": 1.0,
+   "latency_ms": 2.555200015194714,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -746,6 +949,7 @@
    "sentences": [
     {
      "text": "Withdrawal Charge Schedule for the Bastion Guaranteed Annuity: Contract Year 6, Withdrawal Charge 4%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-fa-bastion",
@@ -757,10 +961,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Withdrawal Charge Schedule for the Bastion Guaranteed Annuity: Contract Year 6, Withdrawal Charge 4%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.8944000001065433,
+   "confidence": 1.0,
+   "latency_ms": 1.0846999939531088,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -778,6 +990,7 @@
    "sentences": [
     {
      "text": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 55-59, Single Life 3.5%, Joint Life 3.0%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-summit",
@@ -789,10 +1002,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 55-59, Single Life 3.5%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 55-59, Joint Life 3.0%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.4654999831691384,
+   "confidence": 0.6483,
+   "latency_ms": 1.8070000223815441,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -810,6 +1036,7 @@
    "sentences": [
     {
      "text": "Minimum Free Look Periods for the Aldervale replacement regulation: Product Type Individual life insurance, Minimum Free Look Period 20 days.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "reg-aldervale-replacement",
@@ -821,10 +1048,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Minimum Free Look Periods for the Aldervale replacement regulation: Product Type Individual life insurance, Minimum Free Look Period 20 days.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.6997999735176563,
+   "confidence": 0.646,
+   "latency_ms": 0.9700999944470823,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -842,6 +1077,7 @@
    "sentences": [
     {
      "text": "Surrender Charge Schedule for the Horizon Variable Annuity: Contract Year 6, Surrender Charge 3%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-horizon",
@@ -853,10 +1089,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Surrender Charge Schedule for the Horizon Variable Annuity: Contract Year 6, Surrender Charge 3%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 2.327699970919639,
+   "confidence": 0.9435,
+   "latency_ms": 1.9391999812796712,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -874,6 +1118,7 @@
    "sentences": [
     {
      "text": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 70-74, Single Life 5.0%, Joint Life 4.5%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-summit",
@@ -885,10 +1130,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 70-74, Single Life 5.0%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 70-74, Joint Life 4.5%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.8764999695122242,
+   "confidence": 0.7922,
+   "latency_ms": 2.6584999868646264,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -906,6 +1164,7 @@
    "sentences": [
     {
      "text": "Surrender Charge per $1,000 of Face Amount for the Pinnacle Guaranteed Universal Life: Policy Year 5, Surrender Charge $16.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-ul-pinnacle",
@@ -917,10 +1176,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Surrender Charge per $1,000 of Face Amount for the Pinnacle Guaranteed Universal Life: Policy Year 5, Surrender Charge $16.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.4714000280946493,
+   "confidence": 0.8223,
+   "latency_ms": 2.0317999878898263,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -938,6 +1205,7 @@
    "sentences": [
     {
      "text": "Contract Data for the Anchor MYGA 7 Annuity: Item Initial Guaranteed Interest Rate, Value 3.85%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-fa-anchor",
@@ -949,10 +1217,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Contract Data for the Anchor MYGA 7 Annuity: Item Initial Guaranteed Interest Rate, Value 3.85%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.0376999853178859,
+   "confidence": 0.6021,
+   "latency_ms": 1.2357999803498387,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -970,6 +1246,7 @@
    "sentences": [
     {
      "text": "Contract Data for the Prism Fixed Deferred Annuity: Item Initial Guaranteed Interest Rate, Value 3.85%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-fa-prism",
@@ -981,10 +1258,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Contract Data for the Prism Fixed Deferred Annuity: Item Initial Guaranteed Interest Rate, Value 3.85%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.9686999837867916,
+   "confidence": 0.6021,
+   "latency_ms": 1.2041000300087035,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1002,6 +1287,7 @@
    "sentences": [
     {
      "text": "Lifetime Withdrawal Percentage for the Tidewater Income Variable Annuity: Age at First Withdrawal 60-64, Single Life 4.5%, Joint Life 4.0%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -1013,10 +1299,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Tidewater Income Variable Annuity: Age at First Withdrawal 60-64, Single Life 4.5%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Tidewater Income Variable Annuity: Age at First Withdrawal 60-64, Joint Life 4.0%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.2525999918580055,
+   "confidence": 0.6483,
+   "latency_ms": 1.6196999931707978,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1034,6 +1333,7 @@
    "sentences": [
     {
      "text": "Surrender Charge per $1,000 of Specified Amount for the Cascade Variable Universal Life: Policy Year 5, Surrender Charge $26.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-vul-cascade",
@@ -1045,10 +1345,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Surrender Charge per $1,000 of Specified Amount for the Cascade Variable Universal Life: Policy Year 5, Surrender Charge $26.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.9150999831035733,
+   "confidence": 0.8223,
+   "latency_ms": 1.1023000115528703,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1066,6 +1374,7 @@
    "sentences": [
     {
      "text": "Minimum Free Look Periods for the Dunmore Regulation 9: Product Type Fixed annuity, Minimum Free Look Period 15 days.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "reg-dunmore-replacement",
@@ -1077,10 +1386,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Minimum Free Look Periods for the Dunmore Regulation 9: Product Type Fixed annuity, Minimum Free Look Period 15 days.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.6347000016830862,
+   "confidence": 0.5676,
+   "latency_ms": 0.853199977427721,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1098,6 +1415,7 @@
    "sentences": [
     {
      "text": "Annual Portfolio Operating Expenses for the Horizon Variable Annuity: Expense Measure Total annual Portfolio operating expenses, Minimum 0.18%, Maximum 1.52%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-horizon",
@@ -1109,10 +1427,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Annual Portfolio Operating Expenses for the Horizon Variable Annuity: Expense Measure Total annual Portfolio operating expenses, Minimum 0.18%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Annual Portfolio Operating Expenses for the Horizon Variable Annuity: Expense Measure Total annual Portfolio operating expenses, Maximum 1.52%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.43750001350417733,
+   "confidence": 1.0,
+   "latency_ms": 0.6676999619230628,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1130,6 +1461,7 @@
    "sentences": [
     {
      "text": "Surrender Charge Schedule for the Cobalt Retirement Variable Annuity: Contract Year 3, Surrender Charge 7%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-cobalt",
@@ -1141,10 +1473,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Surrender Charge Schedule for the Cobalt Retirement Variable Annuity: Contract Year 3, Surrender Charge 7%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.2011000071652234,
+   "confidence": 1.0,
+   "latency_ms": 1.6095999744720757,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1162,6 +1502,7 @@
    "sentences": [
     {
      "text": "Optional Rider Charges for the Keystone Flex Variable Annuity: Rider Return of Premium Death Benefit, Current Annual Charge 0.15%, Maximum Annual Charge 0.15%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-va-keystone",
@@ -1173,10 +1514,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Optional Rider Charges for the Keystone Flex Variable Annuity: Rider Return of Premium Death Benefit, Current Annual Charge 0.15%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Optional Rider Charges for the Keystone Flex Variable Annuity: Rider Return of Premium Death Benefit, Maximum Annual Charge 0.15%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.783099967520684,
+   "confidence": 0.8038,
+   "latency_ms": 1.0177999502047896,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1194,6 +1548,7 @@
    "sentences": [
     {
      "text": "Policy Anniversary: The same day and month as the Bridgeway Term 10 Policy Date in each year after the first Policy Year.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-tl-bridgeway",
@@ -1205,10 +1560,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Policy Anniversary: The same day and month as the Bridgeway Term 10 Policy Date in each year after the first Policy Year.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.2973000518977642,
+   "confidence": 1.0,
+   "latency_ms": 0.5494999932125211,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1226,6 +1589,7 @@
    "sentences": [
     {
      "text": "According to the Buyer's Guide to Variable Annuities, Surrender Charge: A charge deducted from withdrawals of purchase payments made within a stated number of years.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "guide-variable-annuity",
@@ -1237,10 +1601,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "According to the Buyer's Guide to Variable Annuities, surrender Charge: A charge deducted from withdrawals of purchase payments made within a stated number of years.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.4360000020824373,
+   "confidence": 1.0,
+   "latency_ms": 0.6465999758802354,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1258,6 +1630,7 @@
    "sentences": [
     {
      "text": "Monthly Date: The same date in each month as the Cascade Variable Universal Life Policy Date.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-vul-cascade",
@@ -1269,10 +1642,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Monthly Date: The same date in each month as the Cascade Variable Universal Life Policy Date.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.3478999715298414,
+   "confidence": 1.0,
+   "latency_ms": 0.45439996756613255,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1290,6 +1671,7 @@
    "sentences": [
     {
      "text": "Attained Age: The Insured's age on the last birthday as of the Compass Term 30 Policy Date, plus the number of completed Policy Years.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-tl-compass",
@@ -1301,10 +1683,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Attained Age: The Insured's age on the last birthday as of the Compass Term 30 Policy Date, plus the number of completed Policy Years.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.28989999555051327,
+   "confidence": 1.0,
+   "latency_ms": 0.36940001882612705,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1322,6 +1712,7 @@
    "sentences": [
     {
      "text": "Specified Amount: The amount of life insurance coverage shown on the Atlas VUL Policy Data Page, which is used to determine the death benefit.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-vul-atlas",
@@ -1333,10 +1724,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Specified Amount: The amount of life insurance coverage shown on the Atlas VUL Policy Data Page, which is used to determine the death benefit.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.33459998667240143,
+   "confidence": 1.0,
+   "latency_ms": 0.7138000219129026,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1354,6 +1753,7 @@
    "sentences": [
     {
      "text": "According to the Life Insurance Guide, Term Life Insurance: Insurance that pays a death benefit only if the insured dies within a stated period.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "guide-life-insurance",
@@ -1365,10 +1765,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "According to the Life Insurance Guide, term Life Insurance: Insurance that pays a death benefit only if the insured dies within a stated period.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.41009997949004173,
+   "confidence": 1.0,
+   "latency_ms": 1.1636000126600266,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1386,6 +1794,7 @@
    "sentences": [
     {
      "text": "Attained Age: The Insured's age on the nearest birthday as of the Foundation Whole Life Policy Date, plus the number of completed Policy Years.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-wl-foundation",
@@ -1397,10 +1806,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Attained Age: The Insured's age on the nearest birthday as of the Foundation Whole Life Policy Date, plus the number of completed Policy Years.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.3994000144302845,
+   "confidence": 1.0,
+   "latency_ms": 0.9045000188052654,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1418,6 +1835,7 @@
    "sentences": [
     {
      "text": "Attained Age: The Insured's age on the last birthday as of the Sentinel Term Policy Date, plus the number of completed Policy Years.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-tl-sentinel",
@@ -1429,10 +1847,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Attained Age: The Insured's age on the last birthday as of the Sentinel Term Policy Date, plus the number of completed Policy Years.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.8423000108450651,
+   "confidence": 1.0,
+   "latency_ms": 0.8156999829225242,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1450,6 +1876,7 @@
    "sentences": [
     {
      "text": "The latest Annuity Commencement Date is the Granite Path Variable Annuity Contract Anniversary following the Annuitant's 100th birthday.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-va-granite",
@@ -1462,6 +1889,7 @@
     },
     {
      "text": "Under the Granite Path Variable Annuity, we assess a fee of $15 for each additional transfer in that Contract Year.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-va-granite",
@@ -1473,10 +1901,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "The latest Annuity Commencement Date is the Granite Path Variable Annuity Contract Anniversary following the Annuitant's 100th birthday.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Under the Granite Path Variable Annuity, we assess a fee of $15 for each additional transfer in that Contract Year.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 2.8312000213190913,
+   "confidence": 0.8078,
+   "latency_ms": 3.423799993470311,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1494,6 +1935,7 @@
    "sentences": [
     {
      "text": "Conversion must occur before the Sentinel Term Policy Anniversary nearest the Insured's 65th birthday and before the end of the level premium period.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-tl-sentinel",
@@ -1506,6 +1948,7 @@
     },
     {
      "text": "If the Sentinel Term policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-tl-sentinel",
@@ -1517,10 +1960,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Conversion must occur before the Sentinel Term Policy Anniversary nearest the Insured's 65th birthday and before the end of the level premium period.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "If the Sentinel Term policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.7084000282920897,
+   "confidence": 0.5646,
+   "latency_ms": 2.1379999816417694,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1538,6 +1994,7 @@
    "sentences": [
     {
      "text": "Optional Rider Charges for the Evergreen Select Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.20%, Maximum Annual Charge 2.00%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-evergreen",
@@ -1550,6 +2007,7 @@
     },
     {
      "text": "Lifetime Withdrawal Percentage for the Evergreen Select Variable Annuity: Age at First Withdrawal 55-59, Single Life 4.0%, Joint Life 3.5%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-evergreen",
@@ -1561,10 +2019,33 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Optional Rider Charges for the Evergreen Select Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.20%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Optional Rider Charges for the Evergreen Select Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Maximum Annual Charge 2.00%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Evergreen Select Variable Annuity: Age at First Withdrawal 55-59, Single Life 4.0%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Evergreen Select Variable Annuity: Age at First Withdrawal 55-59, Joint Life 3.5%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 3.1943999929353595,
+   "confidence": 0.8128,
+   "latency_ms": 4.429900029208511,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1582,6 +2063,7 @@
    "sentences": [
     {
      "text": "Optional Rider Charges for the Tidewater Income Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%, Maximum Annual Charge 1.75%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -1594,6 +2076,7 @@
     },
     {
      "text": "Lifetime Withdrawal Percentage for the Tidewater Income Variable Annuity: Age at First Withdrawal 65-69, Single Life 5.0%, Joint Life 4.5%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -1605,10 +2088,33 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Optional Rider Charges for the Tidewater Income Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Optional Rider Charges for the Tidewater Income Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Maximum Annual Charge 1.75%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Tidewater Income Variable Annuity: Age at First Withdrawal 65-69, Single Life 5.0%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Tidewater Income Variable Annuity: Age at First Withdrawal 65-69, Joint Life 4.5%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 3.1798999989405274,
+   "confidence": 0.8128,
+   "latency_ms": 5.7649000082165,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1626,6 +2132,7 @@
    "sentences": [
     {
      "text": "You may cancel the Horizon Variable Annuity Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-horizon",
@@ -1638,6 +2145,7 @@
     },
     {
      "text": "Under the Horizon Variable Annuity, Subsequent Purchase Payments must be at least $100.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-horizon",
@@ -1649,10 +2157,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "You may cancel the Horizon Variable Annuity Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Under the Horizon Variable Annuity, subsequent Purchase Payments must be at least $100.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.5350999892689288,
+   "confidence": 0.7873,
+   "latency_ms": 2.187000005505979,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1670,6 +2191,7 @@
    "sentences": [
     {
      "text": "Surrender Charge Schedule for the Cobalt Retirement Variable Annuity: Contract Year 2, Surrender Charge 8%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-cobalt",
@@ -1681,10 +2203,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Surrender Charge Schedule for the Cobalt Retirement Variable Annuity: Contract Year 2, Surrender Charge 8%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.7720999894663692,
+   "confidence": 1.0,
+   "latency_ms": 1.604699995368719,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1703,6 +2233,7 @@
    "sentences": [
     {
      "text": "If the Pinnacle Guaranteed UL policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-ul-pinnacle",
@@ -1714,10 +2245,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "If the Pinnacle Guaranteed UL policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.2874000240117311,
+   "confidence": 1.0,
+   "latency_ms": 0.8088000467978418,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1736,6 +2275,7 @@
    "sentences": [
     {
      "text": "Withdrawal Charge Schedule for the Anchor MYGA: Contract Year 5, Withdrawal Charge 4%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-fa-anchor",
@@ -1747,10 +2287,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Withdrawal Charge Schedule for the Anchor MYGA: Contract Year 5, Withdrawal Charge 4%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.0006999946199358,
+   "confidence": 1.0,
+   "latency_ms": 0.9504000190645456,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1769,6 +2317,7 @@
    "sentences": [
     {
      "text": "The Owner may return the Legacy UL policy within 30 days after receiving it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-ul-legacy",
@@ -1781,6 +2330,7 @@
     },
     {
      "text": "If the Legacy UL policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-ul-legacy",
@@ -1792,10 +2342,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "The Owner may return the Legacy UL policy within 30 days after receiving it.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "If the Legacy UL policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.056700013577938,
+   "confidence": 0.7,
+   "latency_ms": 1.4309000107459724,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1813,6 +2376,7 @@
    "sentences": [
     {
      "text": "Contract Data for the Lantern MYGA 5 Annuity: Item Maximum Issue Age, Value 90.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-fa-lantern",
@@ -1825,6 +2389,7 @@
     },
     {
      "text": "We will waive Withdrawal Charges if the Owner is confined to a licensed nursing facility for at least 90 consecutive days beginning after the Lantern MYGA 5 Annuity Contract Date.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-fa-lantern",
@@ -1836,10 +2401,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Contract Data for the Lantern MYGA 5 Annuity: Item Maximum Issue Age, Value 90.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "We will waive Withdrawal Charges if the Owner is confined to a licensed nursing facility for at least 90 consecutive days beginning after the Lantern MYGA 5 Annuity Contract Date.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.6103999805636704,
+   "confidence": 0.5165,
+   "latency_ms": 2.008400042541325,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1857,6 +2435,7 @@
    "sentences": [
     {
      "text": "You may return the Beacon Survivorship Variable Universal Life Policy within 20 days after you receive it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-vul-beacon",
@@ -1869,6 +2448,7 @@
     },
     {
      "text": "Transaction Fees for the Beacon Survivorship Variable Universal Life: Charge Premium Load, When Deducted Upon receipt of each premium, Amount 6% of each premium.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-vul-beacon",
@@ -1880,10 +2460,28 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "You may return the Beacon Survivorship Variable Universal Life Policy within 20 days after you receive it.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Transaction Fees for the Beacon Survivorship Variable Universal Life: Charge Premium Load, When Deducted Upon receipt of each premium.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Transaction Fees for the Beacon Survivorship Variable Universal Life: Charge Premium Load, Amount 6% of each premium.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.948599994648248,
+   "confidence": 0.7,
+   "latency_ms": 3.035200003068894,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1901,6 +2499,7 @@
    "sentences": [
     {
      "text": "Optional Rider Charges for the Summit Choice Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%, Maximum Annual Charge 2.00%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-summit",
@@ -1913,6 +2512,7 @@
     },
     {
      "text": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 75 and older, Single Life 5.5%, Joint Life 5.0%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-summit",
@@ -1924,10 +2524,33 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Optional Rider Charges for the Summit Choice Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Optional Rider Charges for the Summit Choice Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Maximum Annual Charge 2.00%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 75 and older, Single Life 5.5%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Lifetime Withdrawal Percentage for the Summit Choice Variable Annuity: Age at First Withdrawal 75 and older, Joint Life 5.0%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 3.308200044557452,
+   "confidence": 0.8128,
+   "latency_ms": 18.793600029312074,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1945,6 +2568,7 @@
    "sentences": [
     {
      "text": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Atlas Variable Universal Life Policy enters a grace period of 61 days.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-vul-atlas",
@@ -1957,6 +2581,7 @@
     },
     {
      "text": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Beacon Survivorship Variable Universal Life Policy enters a grace period of 62 days.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-vul-beacon",
@@ -1968,10 +2593,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Atlas Variable Universal Life Policy enters a grace period of 61 days.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Beacon Survivorship Variable Universal Life Policy enters a grace period of 62 days.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.4630999648943543,
+   "confidence": 1.0,
+   "latency_ms": 8.152999973390251,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -1989,6 +2627,7 @@
    "sentences": [
     {
      "text": "Transaction and Annual Contract Expenses for the Keystone Flex Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.35%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-va-keystone",
@@ -2001,6 +2640,7 @@
     },
     {
      "text": "Transaction and Annual Contract Expenses for the Tidewater Income Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.20%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -2012,10 +2652,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Transaction and Annual Contract Expenses for the Keystone Flex Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.35%.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Transaction and Annual Contract Expenses for the Tidewater Income Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.20%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 4.4917999766767025,
+   "confidence": 1.0,
+   "latency_ms": 8.54310003342107,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2033,6 +2686,7 @@
    "sentences": [
     {
      "text": "Contract Data for the Anchor MYGA 7: Item Maximum Issue Age, Value 85.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-fa-anchor",
@@ -2045,6 +2699,7 @@
     },
     {
      "text": "Contract Data for the Prism Fixed Deferred Annuity: Item Maximum Issue Age, Value 85.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-fa-prism",
@@ -2056,10 +2711,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Contract Data for the Anchor MYGA 7: Item Maximum Issue Age, Value 85.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Contract Data for the Prism Fixed Deferred Annuity: Item Maximum Issue Age, Value 85.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 3.7261999677866697,
+   "confidence": 1.0,
+   "latency_ms": 7.860800018534064,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2077,6 +2745,7 @@
    "sentences": [
     {
      "text": "Under the Heritage Whole Life, loan interest accrues at a fixed annual rate of 5.00%, payable in arrears on each Policy Anniversary.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-wl-heritage",
@@ -2089,6 +2758,7 @@
     },
     {
      "text": "Under the Foundation Whole Life, loan interest accrues at a fixed annual rate of 5.00%, payable in arrears on each Policy Anniversary.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-wl-foundation",
@@ -2100,10 +2770,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Heritage Whole Life, loan interest accrues at a fixed annual rate of 5.00%, payable in arrears on each Policy Anniversary.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Under the Foundation Whole Life, loan interest accrues at a fixed annual rate of 5.00%, payable in arrears on each Policy Anniversary.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.8569999956525862,
+   "confidence": 1.0,
+   "latency_ms": 3.221500024665147,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2121,6 +2804,7 @@
    "sentences": [
     {
      "text": "According to the Brightwater free look rule, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "reg-brightwater-free-look",
@@ -2133,6 +2817,7 @@
     },
     {
      "text": "According to the Cedar Plains Rule 211, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "reg-cedarplains-replacement",
@@ -2144,10 +2829,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "According to the Brightwater free look rule, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "According to the Cedar Plains Rule 211, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.4136999961920083,
+   "confidence": 1.0,
+   "latency_ms": 2.048599999397993,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2165,6 +2863,7 @@
    "sentences": [
     {
      "text": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Atlas Variable Universal Life Policy enters a grace period of 61 days.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-vul-atlas",
@@ -2177,6 +2876,7 @@
     },
     {
      "text": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Orion Accumulator Variable Universal Life Policy enters a grace period of 61 days.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-vul-orion",
@@ -2188,10 +2888,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Atlas Variable Universal Life Policy enters a grace period of 61 days.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Orion Accumulator Variable Universal Life Policy enters a grace period of 61 days.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.4393999590538442,
+   "confidence": 1.0,
+   "latency_ms": 3.209599992260337,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2209,6 +2922,7 @@
    "sentences": [
     {
      "text": "You may cancel the Horizon Variable Annuity Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-horizon",
@@ -2221,6 +2935,7 @@
     },
     {
      "text": "You may cancel the Lumen Advisor Variable Annuity Contract within 20 days after you receive it by returning it to our Service Center or to the financial professional who sold it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-va-lumen",
@@ -2232,10 +2947,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "You may cancel the Horizon Variable Annuity Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "You may cancel the Lumen Advisor Variable Annuity Contract within 20 days after you receive it by returning it to our Service Center or to the financial professional who sold it.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.5343999839387834,
+   "confidence": 1.0,
+   "latency_ms": 4.627299960702658,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2253,6 +2981,7 @@
    "sentences": [
     {
      "text": "The Owner may return the Sentinel Term 20 policy within 30 days after receiving it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-tl-sentinel",
@@ -2265,6 +2994,7 @@
     },
     {
      "text": "The Owner may return the Bridgeway Term 10 policy within 20 days after receiving it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-tl-bridgeway",
@@ -2276,10 +3006,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "The Owner may return the Sentinel Term 20 policy within 30 days after receiving it.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "The Owner may return the Bridgeway Term 10 policy within 20 days after receiving it.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.8194000110961497,
+   "confidence": 0.7,
+   "latency_ms": 2.010700001846999,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2297,6 +3040,7 @@
    "sentences": [
     {
      "text": "According to the Aldervale replacement regulation, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "reg-aldervale-replacement",
@@ -2309,6 +3053,7 @@
     },
     {
      "text": "According to the Dunmore Regulation 9, the replacing insurer shall provide the applicant a free look period of not less than 30 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "reg-dunmore-replacement",
@@ -2320,10 +3065,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "According to the Aldervale replacement regulation, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "According to the Dunmore Regulation 9, the replacing insurer shall provide the applicant a free look period of not less than 30 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 2.1299999789334834,
+   "confidence": 1.0,
+   "latency_ms": 1.700499968137592,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2341,6 +3099,7 @@
    "sentences": [
     {
      "text": "You may cancel the Horizon VA Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-va-horizon",
@@ -2353,6 +3112,7 @@
     },
     {
      "text": "You may cancel the Cobalt Retirement Variable Annuity Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-cobalt",
@@ -2364,10 +3124,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "You may cancel the Horizon VA Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "You may cancel the Cobalt Retirement Variable Annuity Contract within 20 days after you receive it by returning it to our Administrative Office or to the financial professional who sold it.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 1.7169000348076224,
+   "confidence": 1.0,
+   "latency_ms": 1.8406999879516661,
    "retrieved": [],
    "correct": true,
    "citation_doc_precision": 1.0,
@@ -2384,9 +3157,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.14400004874914885,
+   "latency_ms": 0.1700000138953328,
    "retrieved": []
   },
   {
@@ -2400,9 +3175,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.20020001102238894,
+   "latency_ms": 0.22990000434219837,
    "retrieved": []
   },
   {
@@ -2416,9 +3193,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.16090000281110406,
+   "latency_ms": 0.1710999640636146,
    "retrieved": []
   },
   {
@@ -2432,9 +3211,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.13999996008351445,
+   "latency_ms": 0.16150000737980008,
    "retrieved": []
   },
   {
@@ -2448,9 +3229,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.16989995492622256,
+   "latency_ms": 0.19249995239078999,
    "retrieved": []
   },
   {
@@ -2464,9 +3247,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.13459997717291117,
+   "latency_ms": 0.15540001913905144,
    "retrieved": []
   },
   {
@@ -2480,9 +3265,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.10659999679774046,
+   "latency_ms": 0.16950001008808613,
    "retrieved": []
   },
   {
@@ -2496,9 +3283,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.09779998799785972,
+   "latency_ms": 0.11800002539530396,
    "retrieved": []
   },
   {
@@ -2512,9 +3301,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.14220003504306078,
+   "latency_ms": 0.16580004012212157,
    "retrieved": []
   },
   {
@@ -2528,9 +3319,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.11229998199269176,
+   "latency_ms": 0.12009998317807913,
    "retrieved": []
   },
   {
@@ -2544,9 +3337,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.12800004333257675,
+   "latency_ms": 0.1453000004403293,
    "retrieved": []
   },
   {
@@ -2560,9 +3355,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.08179998258128762,
+   "latency_ms": 0.09390001650899649,
    "retrieved": []
   },
   {
@@ -2576,9 +3373,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.1047999830916524,
+   "latency_ms": 0.118900032248348,
    "retrieved": []
   },
   {
@@ -2592,9 +3391,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.19130000146105886,
+   "latency_ms": 0.21809997269883752,
    "retrieved": []
   },
   {
@@ -2608,9 +3409,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.15619996702298522,
+   "latency_ms": 0.17980003030970693,
    "retrieved": []
   },
   {
@@ -2624,9 +3427,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.0947999651543796,
+   "latency_ms": 0.103199970908463,
    "retrieved": []
   },
   {
@@ -2640,9 +3445,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.09440002031624317,
+   "latency_ms": 0.15959999291226268,
    "retrieved": []
   },
   {
@@ -2656,9 +3463,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.14269998064264655,
+   "latency_ms": 0.2779999631457031,
    "retrieved": []
   },
   {
@@ -2672,9 +3481,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.09849999332800508,
+   "latency_ms": 0.15730003360658884,
    "retrieved": []
   },
   {
@@ -2688,9 +3499,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.10090001160278916,
+   "latency_ms": 0.1438999897800386,
    "retrieved": []
   },
   {
@@ -2705,6 +3518,7 @@
    "sentences": [
     {
      "text": "Under the Lumen Advisor Variable Annuity, each Contract Year you may withdraw up to 10% of total Purchase Payments without a surrender charge.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "pel-va-lumen",
@@ -2716,10 +3530,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Lumen Advisor Variable Annuity, each Contract Year you may withdraw up to 10% of total Purchase Payments without a surrender charge.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.9324999991804361,
+   "confidence": 0.2486,
+   "latency_ms": 1.7158000264316797,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2735,6 +3557,7 @@
    "sentences": [
     {
      "text": "Under the Compass Term, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "hal-tl-compass",
@@ -2746,10 +3569,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Compass Term, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5305000231601298,
+   "confidence": 0.1871,
+   "latency_ms": 0.9730999590829015,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2765,6 +3596,7 @@
    "sentences": [
     {
      "text": "You may return the Ridgeline Fixed Annuity Contract within 30 days after you receive it.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-fa-ridgeline",
@@ -2776,10 +3608,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "You may return the Ridgeline Fixed Annuity Contract within 30 days after you receive it.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.19689998589456081,
+   "confidence": 0.3307,
+   "latency_ms": 0.3738999948836863,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2795,6 +3635,7 @@
    "sentences": [
     {
      "text": "Under the Anchor MYGA 7 Annuity, a Withdrawal Charge applies to withdrawals in excess of the free withdrawal amount and to a full surrender during the first seven Contract Years.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-fa-anchor",
@@ -2806,10 +3647,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Anchor MYGA 7 Annuity, a Withdrawal Charge applies to withdrawals in excess of the free withdrawal amount and to a full surrender during the first seven Contract Years.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5656999419443309,
+   "confidence": 0.0907,
+   "latency_ms": 1.0882000206038356,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2825,6 +3674,7 @@
    "sentences": [
     {
      "text": "Transaction and Annual Contract Expenses for the Tidewater Income Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.20%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -2836,10 +3686,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Transaction and Annual Contract Expenses for the Tidewater Income Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.20%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5786999827250838,
+   "confidence": 1.0,
+   "latency_ms": 1.004900026600808,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2855,6 +3713,7 @@
    "sentences": [
     {
      "text": "Except for nonpayment of premium, we will not contest the Sentinel Term 20 policy after it has been in force during the Insured's lifetime for two (2) years from the Date of Issue.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "aur-tl-sentinel",
@@ -2866,10 +3725,23 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "2.",
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "claim": "Except for nonpayment of premium, we will not contest the Sentinel Term 20 policy after it has been in force during the Insured's lifetime for two years from the Date of Issue.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.24239998310804367,
+   "confidence": 0.0676,
+   "latency_ms": 0.39840000681579113,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2885,6 +3757,7 @@
    "sentences": [
     {
      "text": "Transaction and Annual Contract Expenses for the Summit Choice Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.35%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-summit",
@@ -2896,10 +3769,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Transaction and Annual Contract Expenses for the Summit Choice Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.35%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5706000374630094,
+   "confidence": 1.0,
+   "latency_ms": 0.7461000350303948,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2915,6 +3796,7 @@
    "sentences": [
     {
      "text": "Transaction and Annual Contract Expenses for the Granite Path Variable Annuity: Expense Maximum Surrender Charge (% of Purchase Payments withdrawn), Amount 7%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "qui-va-granite",
@@ -2926,10 +3808,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Transaction and Annual Contract Expenses for the Granite Path Variable Annuity: Expense Maximum Surrender Charge (% of Purchase Payments withdrawn), Amount 7%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.5720999906770885,
+   "confidence": 0.1287,
+   "latency_ms": 0.7210999610833824,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2945,6 +3835,7 @@
    "sentences": [
     {
      "text": "Transaction and Annual Contract Expenses for the Summit Choice VA: Expense Maximum Surrender Charge (% of Purchase Payments withdrawn), Amount 6%.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "cor-va-summit",
@@ -2956,10 +3847,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Transaction and Annual Contract Expenses for the Summit Choice VA: Expense Maximum Surrender Charge (% of Purchase Payments withdrawn), Amount 6%.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.603299995418638,
+   "confidence": 0.1287,
+   "latency_ms": 0.7369000231847167,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -2975,6 +3874,7 @@
    "sentences": [
     {
      "text": "Under the Tidewater Income VA, each Contract Year you may withdraw up to 15% of Contract Value as of the prior Contract Anniversary without a surrender charge.",
+     "role": "answer",
      "citations": [
       {
        "doc_id": "tes-va-tidewater",
@@ -2986,10 +3886,18 @@
      "why": "ok"
     }
    ],
-   "claims": [],
+   "claims": [
+    {
+     "claim": "Under the Tidewater Income VA, each Contract Year you may withdraw up to 15% of Contract Value as of the prior Contract Anniversary without a surrender charge.",
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
-   "confidence": null,
-   "latency_ms": 0.8353000157512724,
+   "confidence": 0.3104,
+   "latency_ms": 1.0566999553702772,
    "retrieved": [],
    "premise_corrected": false
   },
@@ -3004,9 +3912,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.11550000635907054,
+   "latency_ms": 0.1401000190526247,
    "retrieved": []
   },
   {
@@ -3020,9 +3930,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.11940003605559468,
+   "latency_ms": 0.14099996769800782,
    "retrieved": []
   },
   {
@@ -3036,9 +3948,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.2060999977402389,
+   "latency_ms": 0.23519998649135232,
    "retrieved": []
   },
   {
@@ -3052,9 +3966,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.10140001541003585,
+   "latency_ms": 0.1134999911300838,
    "retrieved": []
   },
   {
@@ -3068,9 +3984,11 @@
    "answer": "I cannot verify that from the provided policy documents.",
    "sentences": [],
    "claims": [],
+   "verifier": [],
+   "pruned": [],
    "premise_correction": null,
    "confidence": null,
-   "latency_ms": 0.09240000508725643,
+   "latency_ms": 0.11030002497136593,
    "retrieved": []
   }
  ]

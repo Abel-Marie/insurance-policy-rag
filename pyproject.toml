@@ -1,6 +1,6 @@
 [project]
 name = "insurance-policy-rag"
-version = "0.0.1"
+version = "1.0.0"
 description = "Source-citing, claim-verified RAG assistant over (synthetic) life-insurance and annuity policy documents."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

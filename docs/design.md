@@ -96,6 +96,28 @@ path as an optional adapter:
 Numbers reported in this repository are produced by the offline defaults. Live-provider adapters
 are implemented and unit-tested with mocked clients, but **not benchmarked** here.
 
+### Verification and abstention (as built)
+
+1. **Scope guard** — regex patterns for personalised-advice requests ("should I …", "is it a good
+   time to …", "which annuity should I buy …") return a fixed decline message.
+2. **Claim verification** — each answer sentence is split into claims (`verify/claim_splitter.py`)
+   and scored against the passage it cites (`verify/nli_verifier.py`). A sentence with any
+   unsupported claim is removed; its claims stay in the response for auditing.
+3. **False-premise check** (`verify/premise.py`) — the premise clause is retrieved on its own; the
+   asserted value (a number, or zero for "no …" claims) is compared with the best-aligned evidence
+   units. Supported if any of the top five units states the asserted value, contradicted
+   otherwise, unverifiable when nothing aligns. Contradictions become a cited correction.
+4. **Gate** (`verify/abstention.py`) — confidence is the minimum, over the question's sub-queries,
+   of the IDF-weighted alignment between the sub-query's attribute terms and the full evidence
+   unit (row + header, or sentence) behind the verified sentences. Below the threshold the answer
+   is withheld; a premise correction is still returned. The threshold maximises abstention F1 on
+   dev (ties → highest coverage) and is stored in `evals/results/abstention_threshold.json`.
+
+### Code layout note
+
+Evaluation code lives in the package (`insurance_policy_rag/evals/`) so it is importable and
+tested; the top-level `evals/` directory holds the golden set, `thresholds.yaml` and results.
+
 ## Evaluation plan
 
 - **Golden set:** 200 questions generated from the ground-truth facts and stratified across eight

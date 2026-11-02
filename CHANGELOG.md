@@ -3,6 +3,33 @@
 All notable changes to this project are documented here. Metrics are from `evals/results/` on the
 synthetic corpus.
 
+## [1.0.0] — 2026-11-02
+
+### Added
+- Claim-level verification: sentence-to-claim splitter and a rule-based lexical entailment scorer
+  (entity consistency, numeric agreement, content coverage, polarity); NLI cross-encoder and
+  cross-family LLM-judge fallback adapters behind the same interface (not run).
+- False-premise detection and cited correction.
+- Abstention gate with confidence from question/evidence alignment; threshold 0.42 tuned on dev
+  only (`evals/results/abstention_threshold.json`).
+- Providers: `anthropic_direct` (default model `claude-sonnet-5-5`, server-side refusal
+  fallbacks), `azure_openai`, `bedrock_claude`; shared prompt and citation mapper. Vector stores:
+  Qdrant, Azure AI Search, pgvector. All tested with mocked clients; none benchmarked.
+- Terraform for Azure (OpenAI, AI Search, Container Apps, Key Vault) and AWS (Bedrock
+  permissions, RDS PostgreSQL + pgvector, Secrets Manager), checked by a CI job, never applied.
+- PII-redacted JSONL audit log (regex/Luhn recognisers; Presidio adapter).
+- FastAPI service, Streamlit citation inspector, CI regression gate (`evals/thresholds.yaml`).
+- Evaluation: verification OFF/ON component ablation, coverage-vs-error curves, verifier
+  perturbation stress test, warmed-up latency benchmark.
+
+### Results (test, verification OFF → ON)
+- Abstention recall 0.24 → 0.64; abstention precision 1.00 → 0.73.
+- False-premise correction 0.00 → 0.80 (no false alarms on 7 true-premise questions).
+- Error rate among answered questions 0.319 → 0.128; coverage 0.94 → 0.78.
+- Answer accuracy on answerable questions 0.985 → 0.923; unsupported claims 1/128 → 0/113.
+- Verifier stress test: 97.7% of number changes, 100% of product swaps and 92.1% of inserted
+  negations rejected; 0 false alarms on 98 true claims.
+
 ## [0.1.0] — 2026-11-02
 
 ### Added

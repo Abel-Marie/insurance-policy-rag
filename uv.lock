@@ -679,7 +679,7 @@ wheels = [
 
 [[package]]
 name = "insurance-policy-rag"
-version = "0.0.1"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },
