@@ -211,11 +211,11 @@ def render_pdf(spec: DocSpec, path: Path) -> tuple[int, list[dict[str, Any]]]:
     doc = pymupdf.open()
     n_pages = len(lay.pages)
     for i, ops in enumerate(lay.pages, start=1):
-        page = doc.new_page(width=PAGE_W, height=PAGE_H)
-        page.insert_text(
+        pdf_page = doc.new_page(width=PAGE_W, height=PAGE_H)
+        pdf_page.insert_text(
             (LEFT, 52), f"{spec.issuer} | {spec.title}", fontname=BODY_FONT, fontsize=8
         )
-        page.insert_text(
+        pdf_page.insert_text(
             (LEFT, 760),
             f"Form {spec.form_number} | Page {i} of {n_pages}",
             fontname=BODY_FONT,
@@ -224,9 +224,9 @@ def render_pdf(spec: DocSpec, path: Path) -> tuple[int, list[dict[str, Any]]]:
         for op in ops:
             if op[0] == "text":
                 _, x, y, text, font, size = op
-                page.insert_text((x, y), text, fontname=font, fontsize=size)
+                pdf_page.insert_text((x, y), text, fontname=font, fontsize=size)
             else:
-                page.draw_rect(pymupdf.Rect(*op[1]), color=(0, 0, 0), width=0.6)
+                pdf_page.draw_rect(pymupdf.Rect(*op[1]), color=(0, 0, 0), width=0.6)
     doc.set_metadata(
         {
             "title": spec.title,

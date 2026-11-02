@@ -6,6 +6,8 @@ from typing import Any
 import pytest
 
 from insurance_policy_rag.ingest.corpus_builder import build_corpus
+from insurance_policy_rag.ingest.parser import parse_corpus
+from insurance_policy_rag.models import ParsedDocument
 
 
 @pytest.fixture(scope="session")
@@ -16,3 +18,9 @@ def built(
     out = tmp_path_factory.mktemp("corpus")
     entries, truth = build_corpus(out, seed=20261102)
     return out, entries, truth
+
+
+@pytest.fixture(scope="session")
+def parsed(built: tuple[Path, list[dict[str, Any]], dict[str, Any]]) -> list[ParsedDocument]:
+    out, entries, _ = built
+    return parse_corpus(out, entries)
