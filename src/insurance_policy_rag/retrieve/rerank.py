@@ -47,7 +47,9 @@ def term_coverage(terms: list[str], stems: set[str]) -> float:
 
 def entity_agreement(sub: SubQuery, doc_id: str, lexicon: EntityLexicon) -> float:
     """+1 when the chunk comes from the question subject's document(s); -1 when the subject is a
-    specific product/document/jurisdiction and the chunk belongs to a *different* one."""
+    product and the chunk belongs to a different product; -0.5 when the subject is a product and
+    the chunk is from a generic document (guide/regulation), or when the subject is a specific
+    guide/regulation and the chunk is from another document."""
     if sub.subject is None:
         return 0.0
     ent = sub.subject.entity
@@ -56,8 +58,8 @@ def entity_agreement(sub: SubQuery, doc_id: str, lexicon: EntityLexicon) -> floa
     if ent.kind == "insurer":
         return 0.0
     other_product = lexicon.product_of_doc(doc_id)
-    if ent.kind == "product" and other_product:
-        return -1.0
+    if ent.kind == "product":
+        return -1.0 if other_product else -0.5
     if ent.kind in ("document", "jurisdiction"):
         return -0.5
     return 0.0

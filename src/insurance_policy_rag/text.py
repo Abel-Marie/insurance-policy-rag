@@ -15,9 +15,8 @@ STOPWORDS = frozenset(
 )
 # Words that carry no retrieval signal in questions about policy documents.
 QUESTION_WORDS = frozenset(
-    """please tell explain describe according document documents policy policies contract contracts
-    prospectus specimen apply applies applied say says state states stated much many long
-    much give given""".split()
+    """please tell explain describe according document documents prospectus specimen apply applies
+    applied say says state states stated much many long give given""".split()
 )
 
 NUMBER_WORDS = {
@@ -75,7 +74,15 @@ def stem(word: str) -> str:
     w = word
     if len(w) <= 3 or w[0].isdigit():
         return w
-    for suffix, repl in (("ies", "y"), ("sses", "ss"), ("ing", ""), ("ed", ""), ("es", "e")):
+    for suffix, repl in (
+        ("ements", ""),
+        ("ement", ""),
+        ("ies", "y"),
+        ("sses", "ss"),
+        ("ing", ""),
+        ("ed", ""),
+        ("es", "e"),
+    ):
         if w.endswith(suffix) and len(w) - len(suffix) >= 3:
             w = w[: -len(suffix)] + repl
             break
@@ -128,6 +135,12 @@ _ABBREV = ("e.g.", "i.e.", "No.", "Inc.", "Co.", "St.", "vs.")
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"(\$0-9])")
 
 
+def _is_run_in_heading(sentence: str) -> bool:
+    """'No-Lapse Guarantee.' / 'Nursing Home Waiver.' — short title-case lead-ins."""
+    words = sentence.rstrip(".").split()
+    return 0 < len(words) <= 4 and all(w[:1].isupper() for w in words)
+
+
 def split_sentences(text: str) -> list[str]:
     text = " ".join(text.split())
     if not text:
@@ -136,12 +149,23 @@ def split_sentences(text: str) -> list[str]:
     for i, abbr in enumerate(_ABBREV):
         protected = protected.replace(abbr, f"\x00{i}\x00")
     parts = _SENT_SPLIT.split(protected)
-    out = []
-    for part in parts:
+    out: list[str] = []
+    carry = ""
+    for n, part in enumerate(parts):
         for i, abbr in enumerate(_ABBREV):
             part = part.replace(f"\x00{i}\x00", abbr)
-        if part.strip():
-            out.append(part.strip())
+        part = part.strip()
+        if not part:
+            continue
+        if carry:
+            part = f"{carry} {part}"
+            carry = ""
+        if n < len(parts) - 1 and _is_run_in_heading(part):
+            carry = part
+            continue
+        out.append(part)
+    if carry:
+        out.append(carry)
     return out
 
 

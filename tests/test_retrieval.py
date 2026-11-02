@@ -75,7 +75,7 @@ def test_query_analysis(retriever: HybridRetriever) -> None:
         "Horizon Variable Annuity",
         "Summit Choice Variable Annuity",
     ]
-    assert a.subqueries[0].terms == ["free", "look", "period"]
+    assert a.subqueries[0].terms == ["free", "look"]  # "period" is a generic head noun
     a = analyze(
         "Since the Horizon Variable Annuity has no surrender charge in year 3, "
         "how much can I withdraw?",

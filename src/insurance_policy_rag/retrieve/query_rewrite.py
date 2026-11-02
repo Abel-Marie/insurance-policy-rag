@@ -35,6 +35,11 @@ ADVICE_PATTERNS = [
     r"\bdo you recommend\b",
     r"\bwould you (?:recommend|advise|buy)\b",
     r"\bworth (?:it|buying) for me\b",
+    r"\bworth it for (?:me|us|someone)\b",
+    r"\b(?:a )?(?:good|bad|right|wise|smart) (?:time|idea|investment|move|choice|option)"
+    r" (?:to|for me|for us|for my)\b",
+    r"\bhow should i\b",
+    r"\bshould my\b",
 ]
 _ADVICE = re.compile("|".join(ADVICE_PATTERNS), re.IGNORECASE)
 _PREMISE = re.compile(
@@ -87,10 +92,14 @@ SYNONYMS: dict[str, set[str]] = {
     "fund": {"portfolio"},
     "portfolio": {"fund"},
     "lapse": {"grace", "reinstat"},
+    "reinstat": {"lapse"},
     "contestability": {"contest", "incontestability"},
     "incontestability": {"contest", "contestability"},
     "glwb": {"lifetime", "withdrawal"},
     "oldest": {"older", "maximum"},
+    "maximum": {"older"},
+    "free": {"cancel", "return", "examine"},
+    "look": {"cancel", "return", "examine"},
     "convert": {"conversion"},
     "conversion": {"convert"},
     "loan": {"borrow"},
@@ -134,7 +143,7 @@ FRAME_WORDS = frozenset(
         "term",
         "under",
         "aged",
-        "age",
+        "period",
         "old",
     }
 )
@@ -147,6 +156,8 @@ class SubQuery:
     terms: list[str]  # attribute content terms (stems) used for alignment
     subject: Mention | None = None
     slots: dict[str, int] = field(default_factory=dict)
+    define: str | None = None  # term whose definition is asked for
+    expects_number: bool = False
 
 
 @dataclass
@@ -162,6 +173,25 @@ class QueryAnalysis:
     @property
     def subject(self) -> Mention | None:
         return self.subqueries[0].subject if self.subqueries else None
+
+
+_DEFINE = [
+    re.compile(r'define[s]?\s+"([^"]+)"', re.IGNORECASE),
+    re.compile(r'"([^"]+)"\s+mean', re.IGNORECASE),
+    re.compile(r'definition of\s+"?([^"?]+?)"?(?:\s+in\b|\?|$)', re.IGNORECASE),
+]
+_NUMERIC_CUE = re.compile(
+    r"\b(how (?:many|long|much|soon|old)|percentage|rate|fee|charge|age|period|amount|load|"
+    r"minimum|maximum|birthday|days|years|cost|penalty|deadline)\b",
+    re.IGNORECASE,
+)
+
+
+def definition_term(text: str) -> str | None:
+    for pattern in _DEFINE:
+        if m := pattern.search(text):
+            return m.group(1).strip()
+    return None
 
 
 def term_group(term: str) -> set[str]:
@@ -250,7 +280,10 @@ def analyze(question: str, lexicon: EntityLexicon) -> QueryAnalysis:
             subs = [_make_sub(main, subject, lexicon)]
             kind = "single"
     question_slots = extract_slots(main)
+    define = definition_term(main)
     for s in subs:
+        s.define = define
+        s.expects_number = define is None and bool(_NUMERIC_CUE.search(s.text))
         s.slots = {**question_slots, **s.slots}
         if "age" in s.slots:  # the age is matched against row ranges, not as a literal term
             s.terms = [t for t in s.terms if t != str(s.slots["age"])]

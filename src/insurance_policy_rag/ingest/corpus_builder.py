@@ -363,10 +363,10 @@ def build_corpus(out_dir: Path, seed: int) -> tuple[list[dict[str, Any]], dict[s
             "units": units,
             "facts": {k: asdict(f) for k, f in spec.facts.items()},
         }
-    (out_dir / "ground_truth.json").write_text(
-        json.dumps(truth, indent=1, sort_keys=True), encoding="utf-8", newline="\n"
-    )
-    return entries, truth
+    serialized = json.dumps(truth, indent=1, sort_keys=True)
+    (out_dir / "ground_truth.json").write_text(serialized, encoding="utf-8", newline="\n")
+    # Return exactly what consumers read back from disk (sorted keys, JSON types).
+    return entries, json.loads(serialized)
 
 
 def manifest_document(entries: list[dict[str, Any]], seed: int) -> dict[str, Any]:

@@ -16,6 +16,9 @@ def build_parser() -> argparse.ArgumentParser:
     data.add_argument("--write-manifest", action="store_true")
     index = sub.add_parser("index", help="parse, chunk and index the corpus; print statistics")
     index.add_argument("--chunker", choices=["section", "naive"], default=None)
+    ask = sub.add_parser("ask", help="answer one question with citations")
+    ask.add_argument("question")
+    ask.add_argument("--json", action="store_true", help="print the full response as JSON")
     return parser
 
 
@@ -37,6 +40,12 @@ def main(argv: list[str] | None = None) -> int:
             f"{len(r.chunks)} child chunks {kinds}, {len(r.parents)} parents, "
             f"{len(r.lexicon.entities)} entities, embedding dim {r.embedder.dim}"
         )
+        return 0
+    if args.command == "ask":
+        from insurance_policy_rag.pipeline import build_pipeline
+
+        resp = build_pipeline().answer(args.question)
+        print(resp.model_dump_json(indent=1) if args.json else resp.render())
         return 0
     parser.print_help()
     return 0
