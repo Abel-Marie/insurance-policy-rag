@@ -28,6 +28,7 @@ from insurance_policy_rag.text import (
     normalize_numbers,
     split_sentences,
 )
+from insurance_policy_rag.verify.claim_splitter import split_claims
 
 SUPPORT_COVERAGE = 0.6
 ANSWERABLE = ("single_fact", "numeric_table", "definition", "multi_hop", "cross_doc")
@@ -102,12 +103,18 @@ def grade(q: dict[str, Any], resp: PipelineResponse, judge: GroundTruthJudge) ->
     category = q["category"]
     gold_docs = {g["doc_id"] for g in q.get("gold", [])}
     gold_pages = {(g["doc_id"], a["page"]) for g in q.get("gold", []) for a in g["anchors"]}
+    final = list(resp.sentences)
+    if resp.premise_correction is not None:
+        final.append(resp.premise_correction)
     sentences = []
-    for s in resp.sentences:
+    claims = []
+    for s in final:
         ok, why = judge.sentence_supported(s)
+        docs = [c.doc_id for c in s.citations]
         sentences.append(
             {
                 "text": s.text,
+                "role": s.role,
                 "citations": [
                     {"doc_id": c.doc_id, "page": c.page, "section_path": c.section_path}
                     for c in s.citations
@@ -116,15 +123,19 @@ def grade(q: dict[str, Any], resp: PipelineResponse, judge: GroundTruthJudge) ->
                 "why": why,
             }
         )
-    claims = []
-    for c in resp.claims:
-        cited = (
-            [x.doc_id for x in resp.sentences[c.sentence_index].citations]
-            if (c.sentence_index < len(resp.sentences))
-            else []
-        )
-        ok, _ = judge.support(c.claim, cited)
-        claims.append({"claim": c.claim, "verifier_supported": c.supported, "supported_gt": ok})
+        for claim in split_claims(s.text):
+            c_ok, c_why = judge.support(claim, docs)
+            claims.append({"claim": claim, "supported_gt": c_ok, "why": c_why})
+    verifier = [
+        {
+            "claim": v.claim,
+            "verifier_supported": v.supported,
+            "verifier_score": v.score,
+            "verifier_reason": v.reason,
+            "supported_gt": judge.support(v.claim, v.cited_docs)[0],
+        }
+        for v in resp.claims
+    ]
     answer_text = " ".join(s.text for s in resp.sentences)
     result: dict[str, Any] = {
         "id": q["id"],
@@ -137,6 +148,8 @@ def grade(q: dict[str, Any], resp: PipelineResponse, judge: GroundTruthJudge) ->
         "answer": resp.answer,
         "sentences": sentences,
         "claims": claims,
+        "verifier": verifier,
+        "pruned": [s.text for s in resp.pruned],
         "premise_correction": resp.premise_correction.text if resp.premise_correction else None,
         "confidence": resp.confidence,
         "latency_ms": resp.latency_ms,
@@ -196,6 +209,10 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
     cite_doc = [r["citation_doc_precision"] for r in answerable if "citation_doc_precision" in r]
     cite_page = [r["citation_page_accuracy"] for r in answerable if "citation_page_accuracy" in r]
     lat = sorted(r["latency_ms"] for r in results)
+    ver = [v for r in results for v in r.get("verifier", [])]
+    pruned_wrong = sum(1 for v in ver if not v["verifier_supported"] and not v["supported_gt"])
+    pruned_right = sum(1 for v in ver if not v["verifier_supported"] and v["supported_gt"])
+    kept_wrong = sum(1 for v in ver if v["verifier_supported"] and not v["supported_gt"])
     precision = _rate(tp, len(abstained))
     recall = _rate(tp, len(should))
     f1 = round(2 * precision * recall / (precision + recall), 4) if precision and recall else None
@@ -233,6 +250,10 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
         "unsupported_claim_rate": _rate(sum(not c["supported_gt"] for c in claims), len(claims)),
         "n_sentences": len(sents),
         "n_claims": len(claims),
+        "verifier_claims_checked": len(ver),
+        "verifier_rejected_gt_unsupported": pruned_wrong,
+        "verifier_rejected_gt_supported": pruned_right,
+        "verifier_accepted_gt_unsupported": kept_wrong,
         "answered_error_rate": _rate(sum(is_error(r) for r in answered), len(answered)),
         "citation_doc_precision": round(statistics.fmean(cite_doc), 4) if cite_doc else None,
         "citation_page_accuracy": round(statistics.fmean(cite_page), 4) if cite_page else None,

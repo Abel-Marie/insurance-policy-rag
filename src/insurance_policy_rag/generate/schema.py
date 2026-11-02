@@ -7,6 +7,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 ABSTAIN_MESSAGE = "I cannot verify that from the provided policy documents."
+CORRECTION_PREFIX = "The premise is not supported by the documents: "
 DECLINE_MESSAGE = (
     "I can explain what the policy documents say, but I cannot give personalised financial "
     "advice. A licensed financial professional can help you decide whether a product suits you."
@@ -47,6 +48,7 @@ class ClaimVerdict(BaseModel):
     supported: bool
     score: float
     reason: str
+    cited_docs: list[str] = Field(default_factory=list)
 
 
 class PipelineResponse(BaseModel):

@@ -101,9 +101,239 @@ def write_report(out_dir: Path, summaries: dict[str, dict[str, Any]]) -> Path:
         if f"chunking_ablation_{split}" in summaries:
             parts += [f"## Chunking ablation ({split})", ""]
             parts += [chunking_table(summaries[f"chunking_ablation_{split}"]), ""]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    parts += phase2_sections(out_dir, summaries)
     path = out_dir / "summary.md"
     path.write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
     (out_dir / "summaries.json").write_text(
         json.dumps(summaries, indent=1) + "\n", encoding="utf-8", newline="\n"
     )
     return path
+
+
+# --------------------------------------------------------------------------------------------
+# Phase 2 sections
+# --------------------------------------------------------------------------------------------
+SURFACE, INK, INK_2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
+SERIES = {"verified": ("#2a78d6", ""), "unverified": ("#eb6834", "6 4")}
+LABELS = {
+    "verified": "gate on verified answers",
+    "unverified": "gate on unverified answers",
+}
+
+
+def curve_table(curve: dict[str, list[dict[str, Any]]], thresholds: tuple[float, ...]) -> str:
+    lines = [
+        "| Threshold | Answers | Coverage | Error rate among answered | Unsupported claim rate "
+        "| Answer accuracy | Abstention recall |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for name, points in curve.items():
+        for p in points:
+            if p["threshold"] in thresholds:
+                lines.append(
+                    f"| {p['threshold']:.2f} | {name} | {fmt(p['coverage'])} | "
+                    f"{fmt(p['answered_error_rate'])} | {fmt(p['unsupported_claim_rate'])} | "
+                    f"{fmt(p['answer_accuracy'])} | {fmt(p['abstention_recall'])} |"
+                )
+    return "\n".join(lines)
+
+
+def curve_svg(
+    curve: dict[str, list[dict[str, Any]]], marks: list[tuple[str, float, float]], title: str
+) -> str:
+    """Static SVG: coverage (x) vs error rate among answered (y). One axis per dimension."""
+    w, h = 640, 400
+    left, right, top, bottom = 64, 190, 48, 56
+    pw, ph = w - left - right, h - top - bottom
+
+    def x(v: float) -> float:
+        return left + v * pw
+
+    def y(v: float) -> float:
+        return top + (1 - v / 0.5) * ph  # y axis 0..0.5
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" '
+        f'height="{h}" role="img" aria-label="{title}" font-family="system-ui, sans-serif">',
+        f'<rect width="{w}" height="{h}" fill="{SURFACE}"/>',
+        f'<text x="{left}" y="24" font-size="15" fill="{INK}" font-weight="600">{title}</text>',
+    ]
+    for i in range(6):
+        v = i * 0.1
+        out.append(
+            f'<line x1="{left}" x2="{left + pw}" y1="{y(v):.1f}" y2="{y(v):.1f}" '
+            f'stroke="{GRID}" stroke-width="1"/>'
+        )
+        out.append(
+            f'<text x="{left - 8}" y="{y(v) + 4:.1f}" font-size="11" fill="{INK_2}" '
+            f'text-anchor="end">{v:.1f}</text>'
+        )
+    for i in range(6):
+        v = i * 0.2
+        out.append(
+            f'<text x="{x(v):.1f}" y="{top + ph + 18}" font-size="11" fill="{INK_2}" '
+            f'text-anchor="middle">{v:.1f}</text>'
+        )
+    out.append(
+        f'<text x="{left + pw / 2}" y="{h - 14}" font-size="12" fill="{INK_2}" '
+        f'text-anchor="middle">Coverage (share of questions answered)</text>'
+    )
+    out.append(
+        f'<text x="16" y="{top + ph / 2}" font-size="12" fill="{INK_2}" text-anchor="middle" '
+        f'transform="rotate(-90 16 {top + ph / 2})">Error rate among answered</text>'
+    )
+    for name, points in curve.items():
+        color, dash = SERIES[name]
+        pts = [
+            (p["coverage"], p["answered_error_rate"])
+            for p in points
+            if p["coverage"] and p["answered_error_rate"] is not None
+        ]
+        path = " ".join(f"{x(cx):.1f},{y(cy):.1f}" for cx, cy in pts)
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(
+            f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="2" '
+            f'stroke-linejoin="round"{dash_attr}/>'
+        )
+        for p in points:
+            if p["coverage"] and p["answered_error_rate"] is not None:
+                out.append(
+                    f'<circle cx="{x(p["coverage"]):.1f}" cy="{y(p["answered_error_rate"]):.1f}" '
+                    f'r="6" fill="#ffffff" fill-opacity="0"><title>{LABELS[name]}, threshold '
+                    f"{p['threshold']:.2f}: coverage {p['coverage']:.2f}, error "
+                    f"{p['answered_error_rate']:.2f}</title></circle>"
+                )
+        mid = next((p for p in points if p["threshold"] == 0.5), None)
+        if mid and mid["coverage"] and mid["answered_error_rate"] is not None:
+            above = name == "unverified"
+            tx = x(mid["coverage"]) + (-10 if above else 10)
+            ty = y(mid["answered_error_rate"]) + (-10 if above else 18)
+            anchor = "end" if above else "start"
+            out.append(
+                f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="11" fill="{INK}" '
+                f'text-anchor="{anchor}">{LABELS[name]}</text>'
+            )
+    for label, cx, cy in marks:
+        out.append(
+            f'<circle cx="{x(cx):.1f}" cy="{y(cy):.1f}" r="5" fill="{INK}" stroke="{SURFACE}" '
+            f'stroke-width="2"><title>{label}: coverage {cx:.2f}, error {cy:.2f}</title></circle>'
+        )
+        out.append(
+            f'<text x="{x(cx) + 10:.1f}" y="{y(cy) + 18:.1f}" font-size="11" fill="{INK}" '
+            f'font-weight="600">{label}</text>'
+        )
+    ly0 = top + 4
+    for i, name in enumerate(curve):
+        color, dash = SERIES[name]
+        yy = ly0 + i * 20
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(
+            f'<line x1="{w - right + 16}" x2="{w - right + 44}" y1="{yy}" y2="{yy}" '
+            f'stroke="{color}" stroke-width="2"{dash_attr}/>'
+        )
+        out.append(
+            f'<text x="{w - right + 50}" y="{yy + 4}" font-size="11" fill="{INK}">'
+            f"{LABELS[name]}</text>"
+        )
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def stress_table(stress: dict[str, Any]) -> str:
+    n = stress["n"]
+    lines = ["| Claim type | n | Rejected by verifier |", "|---|---|---|"]
+    lines.append(
+        f"| True claim (false alarm) | {n['true']} | "
+        f"{fmt(stress['false_alarm_rate_true_claims'])} |"
+    )
+    for kind, label in (
+        ("numeric", "Number changed"),
+        ("entity", "Product swapped"),
+        ("negation", "Negation inserted"),
+    ):
+        lines.append(f"| {label} | {n[kind]} | {fmt(stress['detection_rate'][kind])} |")
+    return "\n".join(lines)
+
+
+def provider_table(summaries: dict[str, Any]) -> str:
+    lines = [
+        "| Provider | Status | Verification | Answer accuracy | Unsupported claim rate | "
+        "Latency p50 (ms) | Latency p95 (ms) |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    lat = summaries.get("latency_benchmark", {})
+    for cfg, mode in (("baseline_test", "off"), ("verified_test", "on")):
+        s = summaries.get(cfg)
+        if s:
+            m = lat.get(mode, {})
+            lines.append(
+                f"| local_grounded | benchmarked | {mode} | {fmt(s['answer_accuracy'])} | "
+                f"{fmt(s['unsupported_claim_rate'])} | {fmt(m.get('p50_ms'))} | "
+                f"{fmt(m.get('p95_ms'))} |"
+            )
+    for name in ("anthropic_direct", "azure_openai", "bedrock_claude"):
+        lines.append(
+            f"| {name} | implemented, not benchmarked (no credentials) | – | – | – | – | – |"
+        )
+    if lat:
+        lines += [
+            "",
+            f"Latency: end-to-end `RagPipeline.answer`, median of {lat['repeats']} interleaved "
+            f"runs per {lat['split']} question after warm-up, single process on "
+            f"`{lat['machine']}`. Machine-dependent.",
+        ]
+    return "\n".join(lines)
+
+
+def phase2_sections(out_dir: Path, summaries: dict[str, Any]) -> list[str]:
+    parts: list[str] = []
+    thr = summaries.get("abstention_threshold")
+    if thr:
+        d = thr["dev_at_threshold"]
+        parts += [
+            "## Abstention threshold (tuned on dev only)",
+            "",
+            f"Threshold **{thr['threshold']:.2f}** maximises dev abstention F1 "
+            f"({d['f1']:.3f}; precision {d['precision']:.3f}, recall {d['recall']:.3f}, "
+            f"coverage {d['coverage']:.3f}). It is frozen before any test-split run.",
+            "",
+        ]
+    cols = ["baseline_test", "verify_claims_test", "verify_claims_premise_test", "verified_test"]
+    if all(c in summaries for c in cols):
+        parts += ["## Verification OFF vs ON (test)", "", metric_table(summaries, cols), ""]
+        parts += [
+            "### Verified, by category (test)",
+            "",
+            category_table(summaries["verified_test"]),
+        ]
+        parts += [""]
+    dcols = ["baseline_dev", "verify_claims_dev", "verify_claims_premise_dev", "verified_dev"]
+    if all(c in summaries for c in dcols):
+        parts += ["## Verification OFF vs ON (dev)", "", metric_table(summaries, dcols), ""]
+    for split in ("test", "dev"):
+        curve = summaries.get(f"coverage_curve_{split}")
+        if not curve:
+            continue
+        marks = []
+        for cfg, label in ((f"baseline_{split}", "OFF"), (f"verified_{split}", "ON (dev-tuned)")):
+            s = summaries.get(cfg)
+            if s and s["coverage"] and s["answered_error_rate"] is not None:
+                marks.append((label, s["coverage"], s["answered_error_rate"]))
+        svg = curve_svg(curve, marks, f"Coverage vs error rate ({split} split)")
+        (out_dir / f"coverage_vs_error_{split}.svg").write_text(
+            svg + "\n", encoding="utf-8", newline="\n"
+        )
+        parts += [f"## Coverage vs error ({split})", ""]
+        parts += [f"![coverage vs error, {split}](coverage_vs_error_{split}.svg)", ""]
+        parts += [curve_table(curve, (0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)), ""]
+    stress = summaries.get("verifier_stress_test")
+    if stress:
+        parts += [
+            "## Verifier stress test (test-split gold evidence)",
+            "",
+            stress_table(stress),
+            "",
+        ]
+    parts += ["## Providers", "", provider_table(summaries), ""]
+    return parts

@@ -19,6 +19,7 @@ def build_parser() -> argparse.ArgumentParser:
     ask = sub.add_parser("ask", help="answer one question with citations")
     ask.add_argument("question")
     ask.add_argument("--json", action="store_true", help="print the full response as JSON")
+    ask.add_argument("--no-verify", action="store_true", help="skip claim verification/gating")
     return parser
 
 
@@ -44,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "ask":
         from insurance_policy_rag.pipeline import build_pipeline
 
-        resp = build_pipeline().answer(args.question)
+        resp = build_pipeline().answer(args.question, verify=not args.no_verify)
         print(resp.model_dump_json(indent=1) if args.json else resp.render())
         return 0
     parser.print_help()
