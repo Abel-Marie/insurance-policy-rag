@@ -14,6 +14,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command")
     data = sub.add_parser("data", help="build the synthetic corpus and verify the manifest")
     data.add_argument("--write-manifest", action="store_true")
+    index = sub.add_parser("index", help="parse, chunk and index the corpus; print statistics")
+    index.add_argument("--chunker", choices=["section", "naive"], default=None)
     return parser
 
 
@@ -24,6 +26,18 @@ def main(argv: list[str] | None = None) -> int:
         from insurance_policy_rag.ingest import corpus_builder
 
         return corpus_builder.main(["--write-manifest"] if args.write_manifest else [])
+    if args.command == "index":
+        from insurance_policy_rag.retrieve.hybrid import build_retriever
+
+        r = build_retriever(strategy=args.chunker)
+        kinds: dict[str, int] = {}
+        for c in r.chunks:
+            kinds[c.kind] = kinds.get(c.kind, 0) + 1
+        print(
+            f"{len(r.chunks)} child chunks {kinds}, {len(r.parents)} parents, "
+            f"{len(r.lexicon.entities)} entities, embedding dim {r.embedder.dim}"
+        )
+        return 0
     parser.print_help()
     return 0
 

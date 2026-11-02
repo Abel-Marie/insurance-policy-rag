@@ -147,3 +147,20 @@ def split_sentences(text: str) -> list[str]:
 
 def word_count(text: str) -> int:
     return len(text.split())
+
+
+_RANGE = re.compile(r"^(\d+)\s*(?:-|–|to)\s*(\d+)$")
+_OPEN = re.compile(r"^(\d+)\s*(?:and (?:later|older|over|after|above)|\+)$")
+
+
+def label_matches(label: str, value: int) -> bool | None:
+    """Does a table row label ("3", "65-69", "8 and later") cover ``value``? None if the label is
+    not numeric."""
+    s = label.strip().lower()
+    if s.isdigit():
+        return int(s) == value
+    if m := _RANGE.match(s):
+        return int(m.group(1)) <= value <= int(m.group(2))
+    if m := _OPEN.match(s):
+        return value >= int(m.group(1))
+    return None
