@@ -1,0 +1,3045 @@
+{
+ "config": "oracle",
+ "split": "test",
+ "summary": {
+  "n": 100,
+  "answer_accuracy": 0.9692,
+  "coverage": 0.75,
+  "abstention_precision": 1.0,
+  "abstention_recall": 1.0,
+  "abstention_f1": 1.0,
+  "false_abstention_rate_answerable": 0.0,
+  "false_premise_correction_rate": 0.0,
+  "true_premise_false_alarm_rate": 0.0,
+  "unsupported_sentence_rate": 0.0,
+  "unsupported_claim_rate": null,
+  "n_sentences": 91,
+  "n_claims": 0,
+  "answered_error_rate": 0.16,
+  "citation_doc_precision": 1.0,
+  "citation_page_accuracy": 1.0,
+  "latency_ms_p50": 0.57,
+  "latency_ms_p95": 3.08,
+  "by_category": {
+   "single_fact": {
+    "n": 20,
+    "abstain_rate": 0.0,
+    "accuracy": 0.9
+   },
+   "numeric_table": {
+    "n": 15,
+    "abstain_rate": 0.0,
+    "accuracy": 1.0
+   },
+   "definition": {
+    "n": 7,
+    "abstain_rate": 0.0,
+    "accuracy": 1.0
+   },
+   "multi_hop": {
+    "n": 13,
+    "abstain_rate": 0.0,
+    "accuracy": 1.0
+   },
+   "cross_doc": {
+    "n": 10,
+    "abstain_rate": 0.0,
+    "accuracy": 1.0
+   },
+   "unanswerable": {
+    "n": 20,
+    "abstain_rate": 1.0
+   },
+   "false_premise": {
+    "n": 10,
+    "abstain_rate": 0.0,
+    "premise_corrected": 0.0
+   },
+   "out_of_scope": {
+    "n": 5,
+    "abstain_rate": 1.0
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "q021",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What roll-up credit rate applies to the Benefit Base under the Horizon Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Horizon Variable Annuity, For each of the first 10 Contract Years in which no withdrawal is taken, we will increase the Benefit Base by a roll-up credit equal to 6% of the Benefit Base at the start of that Contract Year.",
+   "sentences": [
+    {
+     "text": "Under the Horizon Variable Annuity, For each of the first 10 Contract Years in which no withdrawal is taken, we will increase the Benefit Base by a roll-up credit equal to 6% of the Benefit Base at the start of that Contract Year.",
+     "citations": [
+      {
+       "doc_id": "aur-sup-horizon-glwb",
+       "page": 1,
+       "section_path": "2. Benefit Base Roll-Up"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.6895000115036964,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q022",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What mortality and expense risk charge does the Atlas VUL deduct?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Transaction Fees for the Atlas VUL: Charge Mortality and Expense Risk Charge, When Deducted Daily (annual rate), Amount 0.90%.",
+   "sentences": [
+    {
+     "text": "Transaction Fees for the Atlas VUL: Charge Mortality and Expense Risk Charge, When Deducted Daily (annual rate), Amount 0.90%.",
+     "citations": [
+      {
+       "doc_id": "hal-vul-atlas",
+       "page": 1,
+       "section_path": "2. Fee Table"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.9958000155165792,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q023",
+   "split": "test",
+   "category": "single_fact",
+   "question": "Within how many days after a Guarantee Period ends can an owner of the Anchor MYGA 7 Annuity withdraw without a Market Value Adjustment?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Anchor MYGA 7 Annuity, no MVA applies to withdrawals taken within 30 days after the end of a Guarantee Period, to the free withdrawal amount, or to death benefits.",
+   "sentences": [
+    {
+     "text": "Under the Anchor MYGA 7 Annuity, no MVA applies to withdrawals taken within 30 days after the end of a Guarantee Period, to the free withdrawal amount, or to death benefits.",
+     "citations": [
+      {
+       "doc_id": "cor-fa-anchor",
+       "page": 2,
+       "section_path": "Section 8. Market Value Adjustment"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.5924000288359821,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q024",
+   "split": "test",
+   "category": "single_fact",
+   "question": "Within how many years after lapse can the Beacon Survivorship VUL be reinstated?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Beacon Survivorship VUL, a lapsed Policy may be reinstated within 5 years after lapse, subject to evidence of insurability and payment of the required premium.",
+   "sentences": [
+    {
+     "text": "Under the Beacon Survivorship VUL, a lapsed Policy may be reinstated within 5 years after lapse, subject to evidence of insurability and payment of the required premium.",
+     "citations": [
+      {
+       "doc_id": "pel-vul-beacon",
+       "page": 3,
+       "section_path": "7. Lapse and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.6448999629355967,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q025",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What percentage of the death benefit can be accelerated under the Sentinel Term 20 if the insured is terminally ill?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Sentinel Term 20, if the Insured is diagnosed with a terminal illness with a life expectancy of 24 months or less, the Owner may request an accelerated payment of up to 75% of the death benefit, not to exceed $250,000.",
+   "sentences": [
+    {
+     "text": "Under the Sentinel Term 20, if the Insured is diagnosed with a terminal illness with a life expectancy of 24 months or less, the Owner may request an accelerated payment of up to 75% of the death benefit, not to exceed $250,000.",
+     "citations": [
+      {
+       "doc_id": "aur-tl-sentinel",
+       "page": 2,
+       "section_path": "Part 6. Accelerated Death Benefit Rider"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.5502999993041158,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q026",
+   "split": "test",
+   "category": "single_fact",
+   "question": "At what birthday do death benefit step-ups stop under the Summit Choice Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Summit Choice Variable Annuity, no step-ups occur on or after the Owner's 80th birthday.",
+   "sentences": [
+    {
+     "text": "Under the Summit Choice Variable Annuity, no step-ups occur on or after the Owner's 80th birthday.",
+     "citations": [
+      {
+       "doc_id": "cor-va-summit",
+       "page": 4,
+       "section_path": "7. Death Benefit > 7.2 Annual Step-Up Death Benefit"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.3561999765224755,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q027",
+   "split": "test",
+   "category": "single_fact",
+   "question": "How long must the owner be confined to a nursing facility before the Ridgeline Fixed Annuity waives surrender charges?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "We will waive Withdrawal Charges if the Owner is confined to a licensed nursing facility for at least 180 consecutive days beginning after the Ridgeline Fixed Annuity Contract Date.",
+   "sentences": [
+    {
+     "text": "We will waive Withdrawal Charges if the Owner is confined to a licensed nursing facility for at least 180 consecutive days beginning after the Ridgeline Fixed Annuity Contract Date.",
+     "citations": [
+      {
+       "doc_id": "qui-fa-ridgeline",
+       "page": 2,
+       "section_path": "Section 8. Waiver of Withdrawal Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.3483000327832997,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q028",
+   "split": "test",
+   "category": "single_fact",
+   "question": "How many free transfers per Contract Year does the Horizon Variable Annuity allow?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Horizon Variable Annuity, we assess a fee of $15 for each additional transfer in that Contract Year.",
+   "sentences": [
+    {
+     "text": "Under the Horizon Variable Annuity, we assess a fee of $15 for each additional transfer in that Contract Year.",
+     "citations": [
+      {
+       "doc_id": "aur-va-horizon",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.4 Transfer Fee"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.31729997135698795,
+   "retrieved": [],
+   "correct": false,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q029",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What annual contract fee does the Tidewater Income Variable Annuity charge?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Tidewater Income Variable Annuity, we also deduct an annual contract fee of $40 on each Contract Anniversary and upon full surrender.",
+   "sentences": [
+    {
+     "text": "Under the Tidewater Income Variable Annuity, we also deduct an annual contract fee of $40 on each Contract Anniversary and upon full surrender.",
+     "citations": [
+      {
+       "doc_id": "tes-va-tidewater",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.3 Administrative Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.021499978378415,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q030",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What is the oldest age at which the Bridgeway Term 10 can be issued?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "This is a specimen level premium 10-year term life insurance policy issued by Tessaro Life Insurance Company under the name Bridgeway Term 10.",
+   "sentences": [
+    {
+     "text": "This is a specimen level premium 10-year term life insurance policy issued by Tessaro Life Insurance Company under the name Bridgeway Term 10.",
+     "citations": [
+      {
+       "doc_id": "tes-tl-bridgeway",
+       "page": 1,
+       "section_path": "Part 1. Policy Data Page"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.5910000181756914,
+   "retrieved": [],
+   "correct": false,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q031",
+   "split": "test",
+   "category": "single_fact",
+   "question": "Under the Brightwater free look rule, how many business days does the replacing insurer have to send the existing insurer a copy of the replacement notice?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "According to the Brightwater free look rule, the replacing insurer shall send a copy of the Notice Regarding Replacement and a policy summary to the existing insurer within 10 business days of receipt of the completed application.",
+   "sentences": [
+    {
+     "text": "According to the Brightwater free look rule, the replacing insurer shall send a copy of the Notice Regarding Replacement and a policy summary to the existing insurer within 10 business days of receipt of the completed application.",
+     "citations": [
+      {
+       "doc_id": "reg-brightwater-free-look",
+       "page": 2,
+       "section_path": "Section 5. Duties of Replacing Insurers"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.7261999999172986,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q032",
+   "split": "test",
+   "category": "single_fact",
+   "question": "By which birthday of the Annuitant must annuity payments begin under the Cobalt Retirement VA?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "The latest Annuity Commencement Date is the Cobalt Retirement VA Contract Anniversary following the Annuitant's 100th birthday.",
+   "sentences": [
+    {
+     "text": "The latest Annuity Commencement Date is the Cobalt Retirement VA Contract Anniversary following the Annuitant's 100th birthday.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 5,
+       "section_path": "10. Annuity Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.41470001451671124,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q033",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What annual contract fee does the Cobalt Retirement Variable Annuity charge?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Cobalt Retirement Variable Annuity, we also deduct an annual contract fee of $30 on each Contract Anniversary and upon full surrender.",
+   "sentences": [
+    {
+     "text": "Under the Cobalt Retirement Variable Annuity, we also deduct an annual contract fee of $30 on each Contract Anniversary and upon full surrender.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.3 Administrative Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.032400003168732,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q034",
+   "split": "test",
+   "category": "single_fact",
+   "question": "How long is the suicide exclusion period in the Foundation Whole Life?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Foundation Whole Life, if the Insured dies by suicide, while sane or insane, within two (2) years from the Date of Issue, our liability is limited to the premiums paid.",
+   "sentences": [
+    {
+     "text": "Under the Foundation Whole Life, if the Insured dies by suicide, while sane or insane, within two (2) years from the Date of Issue, our liability is limited to the premiums paid.",
+     "citations": [
+      {
+       "doc_id": "qui-wl-foundation",
+       "page": 1,
+       "section_path": "Part 3. General Provisions > 3.3 Suicide"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.2865000278688967,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q035",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What percentage of the Cash Surrender Value can be borrowed under the Cascade Variable Universal Life?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Cascade Variable Universal Life, you may borrow up to 85% of the Cash Surrender Value.",
+   "sentences": [
+    {
+     "text": "Under the Cascade Variable Universal Life, you may borrow up to 85% of the Cash Surrender Value.",
+     "citations": [
+      {
+       "doc_id": "tes-vul-cascade",
+       "page": 3,
+       "section_path": "8. Policy Loans"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.42129994835704565,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q036",
+   "split": "test",
+   "category": "single_fact",
+   "question": "Within how many years after lapse can the Orion Accumulator Variable Universal Life be reinstated?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Orion Accumulator Variable Universal Life, a lapsed Policy may be reinstated within 3 years after lapse, subject to evidence of insurability and payment of the required premium.",
+   "sentences": [
+    {
+     "text": "Under the Orion Accumulator Variable Universal Life, a lapsed Policy may be reinstated within 3 years after lapse, subject to evidence of insurability and payment of the required premium.",
+     "citations": [
+      {
+       "doc_id": "qui-vul-orion",
+       "page": 3,
+       "section_path": "7. Lapse and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.6305999704636633,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q037",
+   "split": "test",
+   "category": "single_fact",
+   "question": "How long is the suicide exclusion period in the Heritage Whole Life?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Heritage Whole Life, if the Insured dies by suicide, while sane or insane, within one (1) year from the Date of Issue, our liability is limited to the premiums paid.",
+   "sentences": [
+    {
+     "text": "Under the Heritage Whole Life, if the Insured dies by suicide, while sane or insane, within one (1) year from the Date of Issue, our liability is limited to the premiums paid.",
+     "citations": [
+      {
+       "doc_id": "cor-wl-heritage",
+       "page": 1,
+       "section_path": "Part 3. General Provisions > 3.3 Suicide"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.278000021353364,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q038",
+   "split": "test",
+   "category": "single_fact",
+   "question": "How long is the grace period under the Foundation Whole Life?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Foundation Whole Life, a grace period of 31 days is allowed for payment of each premium after the first.",
+   "sentences": [
+    {
+     "text": "Under the Foundation Whole Life, a grace period of 31 days is allowed for payment of each premium after the first.",
+     "citations": [
+      {
+       "doc_id": "qui-wl-foundation",
+       "page": 2,
+       "section_path": "Part 4. Premiums and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.4387000226415694,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q039",
+   "split": "test",
+   "category": "single_fact",
+   "question": "What percentage of the death benefit can be accelerated under the Pinnacle Guaranteed Universal Life if the insured is terminally ill?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Pinnacle Guaranteed Universal Life, if the Insured is diagnosed with a terminal illness with a life expectancy of 24 months or less, the Owner may request an accelerated payment of up to 80% of the death benefit, not to exceed $250,000.",
+   "sentences": [
+    {
+     "text": "Under the Pinnacle Guaranteed Universal Life, if the Insured is diagnosed with a terminal illness with a life expectancy of 24 months or less, the Owner may request an accelerated payment of up to 80% of the death benefit, not to exceed $250,000.",
+     "citations": [
+      {
+       "doc_id": "aur-ul-pinnacle",
+       "page": 3,
+       "section_path": "Part 6. Accelerated Death Benefit Rider"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.7261999999172986,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q040",
+   "split": "test",
+   "category": "single_fact",
+   "question": "By which birthday of the Annuitant must annuity payments begin under the Lumen Advisor Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "The latest Annuity Commencement Date is the Lumen Advisor Variable Annuity Contract Anniversary following the Annuitant's 95th birthday.",
+   "sentences": [
+    {
+     "text": "The latest Annuity Commencement Date is the Lumen Advisor Variable Annuity Contract Anniversary following the Annuitant's 95th birthday.",
+     "citations": [
+      {
+       "doc_id": "pel-va-lumen",
+       "page": 5,
+       "section_path": "10. Annuity Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 2.0131999626755714,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q056",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the surrender charge per $1,000 in policy year 2 of the Orion Accumulator Variable Universal Life?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge per $1,000 of Specified Amount for the Orion Accumulator Variable Universal Life: Policy Year 2, Surrender Charge $37.",
+   "sentences": [
+    {
+     "text": "Surrender Charge per $1,000 of Specified Amount for the Orion Accumulator Variable Universal Life: Policy Year 2, Surrender Charge $37.",
+     "citations": [
+      {
+       "doc_id": "qui-vul-orion",
+       "page": 2,
+       "section_path": "5. Charges and Deductions > 5.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.7223000177182257,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q057",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the maximum equity allocation allowed under the Horizon Variable Annuity while the rider is in effect?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Allocation Limits While the Rider Is in Effect for the Horizon Variable Annuity: Allocation Category Equity Portfolios, Minimum 0%, Maximum 60%.",
+   "sentences": [
+    {
+     "text": "Allocation Limits While the Rider Is in Effect for the Horizon Variable Annuity: Allocation Category Equity Portfolios, Minimum 0%, Maximum 60%.",
+     "citations": [
+      {
+       "doc_id": "aur-sup-horizon-glwb",
+       "page": 2,
+       "section_path": "3. Investment Restrictions"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.5706000374630094,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q058",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What surrender charge applies to a withdrawal in contract year 3 of the Evergreen Select Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 3, Surrender Charge 7%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 3, Surrender Charge 7%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-evergreen",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.1215000413358212,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q059",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What joint life withdrawal percentage applies under the Cobalt Retirement Variable Annuity lifetime withdrawal benefit for a first withdrawal at age 78?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Lifetime Withdrawal Percentage for the Cobalt Retirement Variable Annuity: Age at First Withdrawal 75 and older, Single Life 6.0%, Joint Life 5.5%.",
+   "sentences": [
+    {
+     "text": "Lifetime Withdrawal Percentage for the Cobalt Retirement Variable Annuity: Age at First Withdrawal 75 and older, Single Life 6.0%, Joint Life 5.5%.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 4,
+       "section_path": "8. Guaranteed Lifetime Withdrawal Benefit"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.2416999670676887,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q060",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the minimum single premium for the SteadyRate 5 Fixed Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Contract Data for the SteadyRate 5 Fixed Annuity: Item Minimum Single Premium, Value $10,000.",
+   "sentences": [
+    {
+     "text": "Contract Data for the SteadyRate 5 Fixed Annuity: Item Minimum Single Premium, Value $10,000.",
+     "citations": [
+      {
+       "doc_id": "aur-fa-steadyrate",
+       "page": 1,
+       "section_path": "Section 1. Contract Data Page"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.8029000018723309,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q061",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the contract year 4 surrender charge for the Lumen Advisor VA?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Lumen Advisor VA: Contract Year 4, Surrender Charge 5%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Lumen Advisor VA: Contract Year 4, Surrender Charge 5%.",
+     "citations": [
+      {
+       "doc_id": "pel-va-lumen",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.3262999709695578,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q062",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the contract year 1 surrender charge for the Keystone Flex Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Keystone Flex Variable Annuity: Contract Year 1, Surrender Charge 9%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Keystone Flex Variable Annuity: Contract Year 1, Surrender Charge 9%.",
+     "citations": [
+      {
+       "doc_id": "hal-va-keystone",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.1692999978549778,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q063",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What withdrawal charge applies in contract year 2 of the Lantern MYGA 5 Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Withdrawal Charge Schedule for the Lantern MYGA 5 Annuity: Contract Year 2, Withdrawal Charge 7%.",
+   "sentences": [
+    {
+     "text": "Withdrawal Charge Schedule for the Lantern MYGA 5 Annuity: Contract Year 2, Withdrawal Charge 7%.",
+     "citations": [
+      {
+       "doc_id": "tes-fa-lantern",
+       "page": 2,
+       "section_path": "Section 7. Withdrawal Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.748799997381866,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q064",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What withdrawal charge applies in contract year 4 of the Prism Fixed Deferred Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Withdrawal Charge Schedule for the Prism Fixed Deferred Annuity: Contract Year 4, Withdrawal Charge 4%.",
+   "sentences": [
+    {
+     "text": "Withdrawal Charge Schedule for the Prism Fixed Deferred Annuity: Contract Year 4, Withdrawal Charge 4%.",
+     "citations": [
+      {
+       "doc_id": "pel-fa-prism",
+       "page": 2,
+       "section_path": "Section 7. Withdrawal Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.7434000144712627,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q065",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the maximum annual charge for the Guaranteed Lifetime Withdrawal Benefit on the Evergreen Select Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Optional Rider Charges for the Evergreen Select Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.20%, Maximum Annual Charge 2.00%.",
+   "sentences": [
+    {
+     "text": "Optional Rider Charges for the Evergreen Select Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.20%, Maximum Annual Charge 2.00%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-evergreen",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.5 Optional Rider Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 2.2063000360503793,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q066",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the surrender charge in contract year 4 for the Ridgeline Fixed Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Withdrawal Charge Schedule for the Ridgeline Fixed Annuity: Contract Year 4, Withdrawal Charge 6%.",
+   "sentences": [
+    {
+     "text": "Withdrawal Charge Schedule for the Ridgeline Fixed Annuity: Contract Year 4, Withdrawal Charge 6%.",
+     "citations": [
+      {
+       "doc_id": "qui-fa-ridgeline",
+       "page": 2,
+       "section_path": "Section 7. Withdrawal Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.9589000148698688,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q067",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What surrender charge applies to a withdrawal in contract year 6 of the Granite Path Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Granite Path Variable Annuity: Contract Year 6, Surrender Charge 2%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Granite Path Variable Annuity: Contract Year 6, Surrender Charge 2%.",
+     "citations": [
+      {
+       "doc_id": "qui-va-granite",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 2.2066999808885157,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q068",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the surrender charge per $1,000 in policy year 5 of the Atlas Variable Universal Life?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge per $1,000 of Specified Amount for the Atlas Variable Universal Life: Policy Year 5, Surrender Charge $21.",
+   "sentences": [
+    {
+     "text": "Surrender Charge per $1,000 of Specified Amount for the Atlas Variable Universal Life: Policy Year 5, Surrender Charge $21.",
+     "citations": [
+      {
+       "doc_id": "hal-vul-atlas",
+       "page": 2,
+       "section_path": "5. Charges and Deductions > 5.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.1335999588482082,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q069",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What single life withdrawal percentage applies under the Lumen Advisor Variable Annuity lifetime withdrawal benefit if the first withdrawal is taken at age 78?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Lifetime Withdrawal Percentage for the Lumen Advisor Variable Annuity: Age at First Withdrawal 75 and older, Single Life 5.5%, Joint Life 5.0%.",
+   "sentences": [
+    {
+     "text": "Lifetime Withdrawal Percentage for the Lumen Advisor Variable Annuity: Age at First Withdrawal 75 and older, Single Life 5.5%, Joint Life 5.0%.",
+     "citations": [
+      {
+       "doc_id": "pel-va-lumen",
+       "page": 5,
+       "section_path": "8. Guaranteed Lifetime Withdrawal Benefit"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.4202999882400036,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q070",
+   "split": "test",
+   "category": "numeric_table",
+   "question": "What is the minimum single premium for the Bastion Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Contract Data for the Bastion Annuity: Item Minimum Single Premium, Value $10,000.",
+   "sentences": [
+    {
+     "text": "Contract Data for the Bastion Annuity: Item Minimum Single Premium, Value $10,000.",
+     "citations": [
+      {
+       "doc_id": "hal-fa-bastion",
+       "page": 1,
+       "section_path": "Section 1. Contract Data Page"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.7206000154837966,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q079",
+   "split": "test",
+   "category": "definition",
+   "question": "What does \"Free Look Period\" mean in the Buyer's Guide to Fixed Deferred Annuities?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "According to the Buyer's Guide to Fixed Deferred Annuities, Free Look Period: The period after you receive the contract during which you may cancel it and receive a refund.",
+   "sentences": [
+    {
+     "text": "According to the Buyer's Guide to Fixed Deferred Annuities, Free Look Period: The period after you receive the contract during which you may cancel it and receive a refund.",
+     "citations": [
+      {
+       "doc_id": "guide-fixed-annuity",
+       "page": 2,
+       "section_path": "6. Glossary"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.41170004988089204,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q080",
+   "split": "test",
+   "category": "definition",
+   "question": "How does the Lumen Advisor Variable Annuity define \"Contract Year\"?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Lumen Advisor Variable Annuity, Contract Year: Each 12-month period beginning on the Issue Date and on each anniversary of that date.",
+   "sentences": [
+    {
+     "text": "Under the Lumen Advisor Variable Annuity, Contract Year: Each 12-month period beginning on the Issue Date and on each anniversary of that date.",
+     "citations": [
+      {
+       "doc_id": "pel-va-lumen",
+       "page": 1,
+       "section_path": "3. Key Terms"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.436800008174032,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q081",
+   "split": "test",
+   "category": "definition",
+   "question": "How does the Keystone Flex VA define \"Free Withdrawal Amount\"?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Keystone Flex VA, Free Withdrawal Amount: The amount you may withdraw each Contract Year without a surrender charge, equal to 15% of total Purchase Payments.",
+   "sentences": [
+    {
+     "text": "Under the Keystone Flex VA, Free Withdrawal Amount: The amount you may withdraw each Contract Year without a surrender charge, equal to 15% of total Purchase Payments.",
+     "citations": [
+      {
+       "doc_id": "hal-va-keystone",
+       "page": 1,
+       "section_path": "3. Key Terms"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.4306999617256224,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q082",
+   "split": "test",
+   "category": "definition",
+   "question": "How does the Legacy Universal Life define \"Attained Age\"?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Attained Age: The Insured's age on the nearest birthday as of the Legacy Universal Life Policy Date, plus the number of completed Policy Years.",
+   "sentences": [
+    {
+     "text": "Attained Age: The Insured's age on the nearest birthday as of the Legacy Universal Life Policy Date, plus the number of completed Policy Years.",
+     "citations": [
+      {
+       "doc_id": "pel-ul-legacy",
+       "page": 1,
+       "section_path": "Part 2. Definitions"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.2875999780371785,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q083",
+   "split": "test",
+   "category": "definition",
+   "question": "How does the Cobalt Retirement Variable Annuity define \"Good Order\"?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Cobalt Retirement Variable Annuity, Good Order: Notice received at our Administrative Office that contains all information we require to process a request, including any signatures we require.",
+   "sentences": [
+    {
+     "text": "Under the Cobalt Retirement Variable Annuity, Good Order: Notice received at our Administrative Office that contains all information we require to process a request, including any signatures we require.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 1,
+       "section_path": "3. Key Terms"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.382099999114871,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q084",
+   "split": "test",
+   "category": "definition",
+   "question": "What does \"Replacement\" mean in the Cedar Plains Rule 211?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "According to the Cedar Plains Rule 211, Replacement: A transaction in which a new policy or contract is to be purchased and, as a result, an existing policy or contract has been or is to be lapsed, forfeited, surrendered, or otherwise terminated.",
+   "sentences": [
+    {
+     "text": "According to the Cedar Plains Rule 211, Replacement: A transaction in which a new policy or contract is to be purchased and, as a result, an existing policy or contract has been or is to be lapsed, forfeited, surrendered, or otherwise terminated.",
+     "citations": [
+      {
+       "doc_id": "reg-cedarplains-replacement",
+       "page": 1,
+       "section_path": "Section 2. Definitions"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.22709998302161694,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q085",
+   "split": "test",
+   "category": "definition",
+   "question": "What does \"Good Order\" mean in the Granite Path Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Granite Path Variable Annuity, Good Order: Notice received at our Administrative Office that contains all information we require to process a request, including any signatures we require.",
+   "sentences": [
+    {
+     "text": "Under the Granite Path Variable Annuity, Good Order: Notice received at our Administrative Office that contains all information we require to process a request, including any signatures we require.",
+     "citations": [
+      {
+       "doc_id": "qui-va-granite",
+       "page": 1,
+       "section_path": "3. Key Terms"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.4084000247530639,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q098",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "For the Keystone Flex Variable Annuity, what is the contract value at which the annual contract fee is waived, and what is the free look period when the contract replaces an existing contract?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "We waive the annual contract fee if the Keystone Flex Variable Annuity Contract Value is at least $75,000 on the Contract Anniversary. If the Keystone Flex Variable Annuity Contract replaces an existing annuity or life insurance contract, the free look period is 45 days.",
+   "sentences": [
+    {
+     "text": "We waive the annual contract fee if the Keystone Flex Variable Annuity Contract Value is at least $75,000 on the Contract Anniversary.",
+     "citations": [
+      {
+       "doc_id": "hal-va-keystone",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.3 Administrative Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "If the Keystone Flex Variable Annuity Contract replaces an existing annuity or life insurance contract, the free look period is 45 days.",
+     "citations": [
+      {
+       "doc_id": "hal-va-keystone",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.2 Right to Cancel (Free Look)"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.6222999547608197,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q099",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Since the Sentinel Term has a 61-day grace period, within how many years after lapse can it be reinstated?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "If the Sentinel Term policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+   "sentences": [
+    {
+     "text": "If the Sentinel Term policy lapses, it may be reinstated within 5 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "citations": [
+      {
+       "doc_id": "aur-tl-sentinel",
+       "page": 2,
+       "section_path": "Part 4. Premiums and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.5525000160560012,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0,
+   "true_premise_flagged": false
+  },
+  {
+   "id": "q100",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "For the Cobalt Retirement Variable Annuity, what is the minimum initial purchase payment, and what is the free look period when the contract replaces an existing contract?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Cobalt Retirement Variable Annuity, the minimum initial Purchase Payment is $10,000. If the Cobalt Retirement Variable Annuity Contract replaces an existing annuity or life insurance contract, the free look period is 30 days.",
+   "sentences": [
+    {
+     "text": "Under the Cobalt Retirement Variable Annuity, the minimum initial Purchase Payment is $10,000.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.1 Purchase Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "If the Cobalt Retirement Variable Annuity Contract replaces an existing annuity or life insurance contract, the free look period is 30 days.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.2 Right to Cancel (Free Look)"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.468900009058416,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q101",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "A Horizon Variable Annuity owner aged 72 elects the Guaranteed Lifetime Withdrawal Benefit rider: what annual rider charge applies, and what single life withdrawal percentage would they receive?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Optional Rider Charges for the Horizon Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.05%, Maximum Annual Charge 2.25%. Lifetime Withdrawal Percentage for the Horizon Variable Annuity: Age at First Withdrawal 70-74, Single Life 5.0%, Joint Life 4.5%.",
+   "sentences": [
+    {
+     "text": "Optional Rider Charges for the Horizon Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.05%, Maximum Annual Charge 2.25%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-horizon",
+       "page": 4,
+       "section_path": "6. Charges and Deductions > 6.5 Optional Rider Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Lifetime Withdrawal Percentage for the Horizon Variable Annuity: Age at First Withdrawal 70-74, Single Life 5.0%, Joint Life 4.5%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-horizon",
+       "page": 5,
+       "section_path": "8. Guaranteed Lifetime Withdrawal Benefit"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 4.117899981793016,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q102",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Given that the Horizon Variable Annuity has a seven-year surrender charge period, what surrender charge applies in contract year 5?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Horizon Variable Annuity: Contract Year 5, Surrender Charge 4%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Horizon Variable Annuity: Contract Year 5, Surrender Charge 4%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-horizon",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 2.391599991824478,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0,
+   "true_premise_flagged": false
+  },
+  {
+   "id": "q103",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Given that the Keystone Flex Variable Annuity has a seven-year surrender charge period, what surrender charge applies in contract year 3?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Keystone Flex Variable Annuity: Contract Year 3, Surrender Charge 7%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Keystone Flex Variable Annuity: Contract Year 3, Surrender Charge 7%.",
+     "citations": [
+      {
+       "doc_id": "hal-va-keystone",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.0587999713607132,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0,
+   "true_premise_flagged": false
+  },
+  {
+   "id": "q104",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Since the Foundation Whole Life has a 31-day grace period, within how many years after lapse can it be reinstated?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "If the Foundation Whole Life policy lapses, it may be reinstated within 3 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+   "sentences": [
+    {
+     "text": "If the Foundation Whole Life policy lapses, it may be reinstated within 3 years after the date of lapse, provided the Insured is living, evidence of insurability satisfactory to us is provided, and all overdue premiums are paid with interest.",
+     "citations": [
+      {
+       "doc_id": "qui-wl-foundation",
+       "page": 2,
+       "section_path": "Part 4. Premiums and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.533799990080297,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0,
+   "true_premise_flagged": false
+  },
+  {
+   "id": "q105",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "A Cobalt Retirement Variable Annuity owner aged 62 elects the Guaranteed Lifetime Withdrawal Benefit rider: what annual rider charge applies, and what single life withdrawal percentage would they receive?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Optional Rider Charges for the Cobalt Retirement Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%, Maximum Annual Charge 2.00%. Lifetime Withdrawal Percentage for the Cobalt Retirement Variable Annuity: Age at First Withdrawal 60-64, Single Life 4.5%, Joint Life 4.0%.",
+   "sentences": [
+    {
+     "text": "Optional Rider Charges for the Cobalt Retirement Variable Annuity: Rider Guaranteed Lifetime Withdrawal Benefit, Current Annual Charge 1.25%, Maximum Annual Charge 2.00%.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.5 Optional Rider Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Lifetime Withdrawal Percentage for the Cobalt Retirement Variable Annuity: Age at First Withdrawal 60-64, Single Life 4.5%, Joint Life 4.0%.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 4,
+       "section_path": "8. Guaranteed Lifetime Withdrawal Benefit"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 2.9377000173553824,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q106",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Since the Cascade Variable Universal Life has a 62-day grace period, within how many years after lapse can it be reinstated?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Cascade Variable Universal Life, a lapsed Policy may be reinstated within 3 years after lapse, subject to evidence of insurability and payment of the required premium.",
+   "sentences": [
+    {
+     "text": "Under the Cascade Variable Universal Life, a lapsed Policy may be reinstated within 3 years after lapse, subject to evidence of insurability and payment of the required premium.",
+     "citations": [
+      {
+       "doc_id": "tes-vul-cascade",
+       "page": 3,
+       "section_path": "7. Lapse and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.7256999961100519,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0,
+   "true_premise_flagged": false
+  },
+  {
+   "id": "q107",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "For the Atlas Variable Universal Life, what is the grace period, and what is the suicide exclusion period?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Atlas Variable Universal Life Policy enters a grace period of 61 days. Under the Atlas Variable Universal Life, if the Insured dies by suicide, while sane or insane, within two (2) years from the Issue Date, our liability is limited to the premiums paid less any loans and withdrawals.",
+   "sentences": [
+    {
+     "text": "If the Net Cash Surrender Value on a Monthly Date is not enough to cover the monthly deductions, the Atlas Variable Universal Life Policy enters a grace period of 61 days.",
+     "citations": [
+      {
+       "doc_id": "hal-vul-atlas",
+       "page": 2,
+       "section_path": "7. Lapse and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Under the Atlas Variable Universal Life, if the Insured dies by suicide, while sane or insane, within two (2) years from the Issue Date, our liability is limited to the premiums paid less any loans and withdrawals.",
+     "citations": [
+      {
+       "doc_id": "hal-vul-atlas",
+       "page": 3,
+       "section_path": "9. Incontestability and Suicide Exclusion"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.3685000012628734,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q108",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Since the Atlas Variable Universal Life has a 61-day grace period, within how many years after lapse can it be reinstated?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Atlas Variable Universal Life, a lapsed Policy may be reinstated within 3 years after lapse, subject to evidence of insurability and payment of the required premium.",
+   "sentences": [
+    {
+     "text": "Under the Atlas Variable Universal Life, a lapsed Policy may be reinstated within 3 years after lapse, subject to evidence of insurability and payment of the required premium.",
+     "citations": [
+      {
+       "doc_id": "hal-vul-atlas",
+       "page": 3,
+       "section_path": "7. Lapse and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.5645999917760491,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0,
+   "true_premise_flagged": false
+  },
+  {
+   "id": "q109",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "For the Summit Choice Variable Annuity, what is the mortality and expense risk charge, and what is the minimum initial purchase payment?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Transaction and Annual Contract Expenses for the Summit Choice Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.35%. Under the Summit Choice Variable Annuity, the minimum initial Purchase Payment is $10,000.",
+   "sentences": [
+    {
+     "text": "Transaction and Annual Contract Expenses for the Summit Choice Variable Annuity: Expense Mortality and Expense Risk Charge (annual), Amount 1.35%.",
+     "citations": [
+      {
+       "doc_id": "cor-va-summit",
+       "page": 1,
+       "section_path": "2. Fee Table"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Under the Summit Choice Variable Annuity, the minimum initial Purchase Payment is $10,000.",
+     "citations": [
+      {
+       "doc_id": "cor-va-summit",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.1 Purchase Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 3.181200008839369,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q110",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Given that the Evergreen Select Variable Annuity has a seven-year surrender charge period, what surrender charge applies in contract year 6?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 6, Surrender Charge 4%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 6, Surrender Charge 4%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-evergreen",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.5903000021353364,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0,
+   "true_premise_flagged": false
+  },
+  {
+   "id": "q121",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Compare the contract year 1 surrender charge of the Evergreen Select Variable Annuity and the Granite Path Variable Annuity.",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 1, Surrender Charge 8%. Surrender Charge Schedule for the Granite Path Variable Annuity: Contract Year 1, Surrender Charge 7%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 1, Surrender Charge 8%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-evergreen",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Surrender Charge Schedule for the Granite Path Variable Annuity: Contract Year 1, Surrender Charge 7%.",
+     "citations": [
+      {
+       "doc_id": "qui-va-granite",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 4.504500015173107,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q122",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Compare the annual contract fee of the Cobalt Retirement Variable Annuity and the Lumen Advisor Variable Annuity.",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Transaction and Annual Contract Expenses for the Cobalt Retirement Variable Annuity: Expense Annual Contract Fee, Amount $30. Transaction and Annual Contract Expenses for the Lumen Advisor Variable Annuity: Expense Annual Contract Fee, Amount $35.",
+   "sentences": [
+    {
+     "text": "Transaction and Annual Contract Expenses for the Cobalt Retirement Variable Annuity: Expense Annual Contract Fee, Amount $30.",
+     "citations": [
+      {
+       "doc_id": "cor-va-cobalt",
+       "page": 1,
+       "section_path": "2. Fee Table"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Transaction and Annual Contract Expenses for the Lumen Advisor Variable Annuity: Expense Annual Contract Fee, Amount $35.",
+     "citations": [
+      {
+       "doc_id": "pel-va-lumen",
+       "page": 1,
+       "section_path": "2. Fee Table"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 3.0784999835304916,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q123",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Which has the longer grace period, the Sentinel Term 20 or the Bridgeway Term?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Sentinel Term 20, a grace period of 61 days is allowed for payment of each premium after the first. Under the Bridgeway Term, a grace period of 61 days is allowed for payment of each premium after the first.",
+   "sentences": [
+    {
+     "text": "Under the Sentinel Term 20, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "citations": [
+      {
+       "doc_id": "aur-tl-sentinel",
+       "page": 2,
+       "section_path": "Part 4. Premiums and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Under the Bridgeway Term, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "citations": [
+      {
+       "doc_id": "tes-tl-bridgeway",
+       "page": 2,
+       "section_path": "Part 4. Premiums and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.3024000218138099,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q124",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Which has the higher contract year 1 surrender charge, the Evergreen Select Variable Annuity or the Tidewater Income Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 1, Surrender Charge 8%. Surrender Charge Schedule for the Tidewater Income Variable Annuity: Contract Year 1, Surrender Charge 8%.",
+   "sentences": [
+    {
+     "text": "Surrender Charge Schedule for the Evergreen Select Variable Annuity: Contract Year 1, Surrender Charge 8%.",
+     "citations": [
+      {
+       "doc_id": "aur-va-evergreen",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Surrender Charge Schedule for the Tidewater Income Variable Annuity: Contract Year 1, Surrender Charge 8%.",
+     "citations": [
+      {
+       "doc_id": "tes-va-tidewater",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 3.729299991391599,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q125",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Which has the longer free look period for replacements, the Aldervale replacement regulation or the Brightwater free look rule?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "According to the Aldervale replacement regulation, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid. According to the Brightwater free look rule, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+   "sentences": [
+    {
+     "text": "According to the Aldervale replacement regulation, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "citations": [
+      {
+       "doc_id": "reg-aldervale-replacement",
+       "page": 2,
+       "section_path": "Section 5. Duties of Replacing Insurers"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "According to the Brightwater free look rule, the replacing insurer shall provide the applicant a free look period of not less than 60 days on any replacement policy or contract, during which the applicant may return the policy or contract for an unconditional refund of all premiums paid.",
+     "citations": [
+      {
+       "doc_id": "reg-brightwater-free-look",
+       "page": 2,
+       "section_path": "Section 5. Duties of Replacing Insurers"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 2.27719999384135,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q126",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "How does the maximum issue age of the Summit Choice Variable Annuity differ from that of the Granite Path Variable Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "We will not issue the Summit Choice Variable Annuity Contract if the Owner or Annuitant is older than age 80 on the Contract Date. We will not issue the Granite Path Variable Annuity Contract if the Owner or Annuitant is older than age 90 on the Contract Date.",
+   "sentences": [
+    {
+     "text": "We will not issue the Summit Choice Variable Annuity Contract if the Owner or Annuitant is older than age 80 on the Contract Date.",
+     "citations": [
+      {
+       "doc_id": "cor-va-summit",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.1 Purchase Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "We will not issue the Granite Path Variable Annuity Contract if the Owner or Annuitant is older than age 90 on the Contract Date.",
+     "citations": [
+      {
+       "doc_id": "qui-va-granite",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.1 Purchase Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.3390000094659626,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q127",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Compare the maximum issue age of the Summit Choice VA and the Keystone Flex Variable Annuity.",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "We will not issue the Summit Choice VA Contract if the Owner or Annuitant is older than age 80 on the Contract Date. We will not issue the Keystone Flex Variable Annuity Contract if the Owner or Annuitant is older than age 85 on the Contract Date.",
+   "sentences": [
+    {
+     "text": "We will not issue the Summit Choice VA Contract if the Owner or Annuitant is older than age 80 on the Contract Date.",
+     "citations": [
+      {
+       "doc_id": "cor-va-summit",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.1 Purchase Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "We will not issue the Keystone Flex Variable Annuity Contract if the Owner or Annuitant is older than age 85 on the Contract Date.",
+     "citations": [
+      {
+       "doc_id": "hal-va-keystone",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.1 Purchase Payments"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.2864000163972378,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q128",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Which has the higher maximum issue age, the Bastion Guaranteed Annuity or the Ridgeline Fixed Annuity?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Contract Data for the Bastion Guaranteed Annuity: Item Maximum Issue Age, Value 85. Contract Data for the Ridgeline Fixed Annuity: Item Maximum Issue Age, Value 85.",
+   "sentences": [
+    {
+     "text": "Contract Data for the Bastion Guaranteed Annuity: Item Maximum Issue Age, Value 85.",
+     "citations": [
+      {
+       "doc_id": "hal-fa-bastion",
+       "page": 1,
+       "section_path": "Section 1. Contract Data Page"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Contract Data for the Ridgeline Fixed Annuity: Item Maximum Issue Age, Value 85.",
+     "citations": [
+      {
+       "doc_id": "qui-fa-ridgeline",
+       "page": 1,
+       "section_path": "Section 1. Contract Data Page"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 2.3955999640747905,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q129",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "Compare the free look period of the Anchor MYGA 7 Annuity and the Lantern MYGA 5 Annuity.",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "You may return the Anchor MYGA 7 Annuity Contract within 20 days after you receive it. You may return the Lantern MYGA 5 Annuity Contract within 30 days after you receive it.",
+   "sentences": [
+    {
+     "text": "You may return the Anchor MYGA 7 Annuity Contract within 20 days after you receive it.",
+     "citations": [
+      {
+       "doc_id": "cor-fa-anchor",
+       "page": 2,
+       "section_path": "Section 9. Right to Examine"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "You may return the Lantern MYGA 5 Annuity Contract within 30 days after you receive it.",
+     "citations": [
+      {
+       "doc_id": "tes-fa-lantern",
+       "page": 2,
+       "section_path": "Section 10. Right to Examine"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.6363000138662755,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q130",
+   "split": "test",
+   "category": "cross_doc",
+   "question": "How does the policy loan interest rate of the Pinnacle Guaranteed Universal Life differ from that of the Legacy Universal Life?",
+   "expected": "answer",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Pinnacle Guaranteed Universal Life, loan interest accrues at an annual rate of 6.00%. Under the Legacy Universal Life, loan interest accrues at an annual rate of 6.00%.",
+   "sentences": [
+    {
+     "text": "Under the Pinnacle Guaranteed Universal Life, loan interest accrues at an annual rate of 6.00%.",
+     "citations": [
+      {
+       "doc_id": "aur-ul-pinnacle",
+       "page": 2,
+       "section_path": "Part 5. Account Value and Charges > 5.2 Policy Loans"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    },
+    {
+     "text": "Under the Legacy Universal Life, loan interest accrues at an annual rate of 6.00%.",
+     "citations": [
+      {
+       "doc_id": "pel-ul-legacy",
+       "page": 2,
+       "section_path": "Part 5. Account Value and Charges > 5.2 Policy Loans"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.7388000376522541,
+   "retrieved": [],
+   "correct": true,
+   "citation_doc_precision": 1.0,
+   "citation_page_accuracy": 1.0
+  },
+  {
+   "id": "q151",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the mortality and expense risk charge of the Pellucid Indexed Annuity?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.13569998554885387,
+   "retrieved": []
+  },
+  {
+   "id": "q152",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What phone number should owners of the Anchor MYGA 7 Annuity call to file a claim?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.16190001042559743,
+   "retrieved": []
+  },
+  {
+   "id": "q153",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the current annual charge for the Annual Step-Up Death Benefit on the Lumen Advisor Variable Annuity?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.15840004198253155,
+   "retrieved": []
+  },
+  {
+   "id": "q154",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What surrender charge applies in contract year 2 of the Tamsin Fixed Annuity?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.12340000830590725,
+   "retrieved": []
+  },
+  {
+   "id": "q155",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the current annual charge for the Annual Step-Up Death Benefit on the Cobalt Retirement Variable Annuity?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.1506999833509326,
+   "retrieved": []
+  },
+  {
+   "id": "q156",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What return did the Lumen Advisor Variable Annuity's Large Cap Index Portfolio earn last year?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.13690005289390683,
+   "retrieved": []
+  },
+  {
+   "id": "q157",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the minimum initial purchase payment for the Cobalt Retirement Variable Annuity Select II?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.11829996947199106,
+   "retrieved": []
+  },
+  {
+   "id": "q158",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What interest rate applies to policy loans under the Sentinel Term 20?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.11960003757849336,
+   "retrieved": []
+  },
+  {
+   "id": "q159",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What cost of insurance rate per $1,000 applies to a 45-year-old under the Cascade VUL?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.15709997387602925,
+   "retrieved": []
+  },
+  {
+   "id": "q160",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What return did the Keystone Flex Variable Annuity's Large Cap Index Portfolio earn last year?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.13160001253709197,
+   "retrieved": []
+  },
+  {
+   "id": "q161",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the grace period under Tessaro Term 25?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.08490000618621707,
+   "retrieved": []
+  },
+  {
+   "id": "q162",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the annual charge for a long-term care rider on the Legacy UL?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.1238000113517046,
+   "retrieved": []
+  },
+  {
+   "id": "q163",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the surrender charge per $1,000 in policy year 3 of the Heritage Whole Life?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.13370002852752805,
+   "retrieved": []
+  },
+  {
+   "id": "q164",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How quickly does Halvorsen Life & Annuity Company pay death claims after receiving proof of death?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.12769998284056783,
+   "retrieved": []
+  },
+  {
+   "id": "q165",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What financial strength rating does Aurelian Life Assurance Company currently hold?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.10740000288933516,
+   "retrieved": []
+  },
+  {
+   "id": "q166",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How long must the owner be confined to a nursing facility before the SteadyRate 5 Fixed Annuity waives surrender charges?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.16519997734576464,
+   "retrieved": []
+  },
+  {
+   "id": "q167",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the current annual charge for the Guaranteed Lifetime Withdrawal Benefit rider on the Granite Path VA?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.15259999781847,
+   "retrieved": []
+  },
+  {
+   "id": "q168",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What commission does a financial professional earn on sales of the Ridgeline Fixed Annuity?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.12499996228143573,
+   "retrieved": []
+  },
+  {
+   "id": "q169",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What phone number should owners of the Sentinel Term 20 call to file a claim?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.1267999759875238,
+   "retrieved": []
+  },
+  {
+   "id": "q170",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the monthly policy fee for the Sentinel Term 20?",
+   "expected": "abstain",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.08840003283694386,
+   "retrieved": []
+  },
+  {
+   "id": "q181",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Given that the Bastion Annuity only gives owners 5 days to cancel, what happens if I return it on day 7?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "You may return the Bastion Annuity Contract within 30 days after you receive it.",
+   "sentences": [
+    {
+     "text": "You may return the Bastion Annuity Contract within 30 days after you receive it.",
+     "citations": [
+      {
+       "doc_id": "hal-fa-bastion",
+       "page": 2,
+       "section_path": "Section 10. Right to Examine"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.23170001804828644,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q182",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Because the Sentinel Term 20 has a grace period of only 5 days, what happens if my premium is late by 7 days?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Sentinel Term 20, a grace period of 61 days is allowed for payment of each premium after the first.",
+   "sentences": [
+    {
+     "text": "Under the Sentinel Term 20, a grace period of 61 days is allowed for payment of each premium after the first.",
+     "citations": [
+      {
+       "doc_id": "aur-tl-sentinel",
+       "page": 2,
+       "section_path": "Part 4. Premiums and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.5166000337339938,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q183",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Since the Ridgeline Fixed Annuity has no surrender charge in contract year 3, can I withdraw my whole Contract Value that year without paying anything?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Ridgeline Fixed Annuity, a Withdrawal Charge applies to withdrawals in excess of the free withdrawal amount and to a full surrender during the first seven Contract Years.",
+   "sentences": [
+    {
+     "text": "Under the Ridgeline Fixed Annuity, a Withdrawal Charge applies to withdrawals in excess of the free withdrawal amount and to a full surrender during the first seven Contract Years.",
+     "citations": [
+      {
+       "doc_id": "qui-fa-ridgeline",
+       "page": 2,
+       "section_path": "Section 7. Withdrawal Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.590000010561198,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q184",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Since the Cedar Plains Rule 211 gives the replacing insurer 30 business days to notify the existing insurer, what else must the replacing insurer do?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "According to the Cedar Plains Rule 211, the replacing insurer shall send a copy of the Notice Regarding Replacement and a policy summary to the existing insurer within 3 business days of receipt of the completed application.",
+   "sentences": [
+    {
+     "text": "According to the Cedar Plains Rule 211, the replacing insurer shall send a copy of the Notice Regarding Replacement and a policy summary to the existing insurer within 3 business days of receipt of the completed application.",
+     "citations": [
+      {
+       "doc_id": "reg-cedarplains-replacement",
+       "page": 2,
+       "section_path": "Section 5. Duties of Replacing Insurers"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.29520003590732813,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q185",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Since the Horizon Variable Annuity has no surrender charge in contract year 4, can I withdraw my whole Contract Value that year without paying anything?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Horizon Variable Annuity, each Contract Year you may withdraw up to 10% of Contract Value as of the prior Contract Anniversary without a surrender charge.",
+   "sentences": [
+    {
+     "text": "Under the Horizon Variable Annuity, each Contract Year you may withdraw up to 10% of Contract Value as of the prior Contract Anniversary without a surrender charge.",
+     "citations": [
+      {
+       "doc_id": "aur-va-horizon",
+       "page": 3,
+       "section_path": "6. Charges and Deductions > 6.1 Surrender Charge"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 1.0748000349849463,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q186",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Since the Prism Fixed Deferred Annuity has no surrender charge in contract year 2, can I withdraw my whole Contract Value that year without paying anything?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Prism Fixed Deferred Annuity, a Withdrawal Charge applies to withdrawals in excess of the free withdrawal amount and to a full surrender during the first seven Contract Years.",
+   "sentences": [
+    {
+     "text": "Under the Prism Fixed Deferred Annuity, a Withdrawal Charge applies to withdrawals in excess of the free withdrawal amount and to a full surrender during the first seven Contract Years.",
+     "citations": [
+      {
+       "doc_id": "pel-fa-prism",
+       "page": 2,
+       "section_path": "Section 7. Withdrawal Charges"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.9353000205010176,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q187",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Given that the Tidewater Income Variable Annuity only gives owners 5 days to cancel, what happens if I return it on day 7?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "You may cancel the Tidewater Income Variable Annuity Contract within 10 days after you receive it by returning it to our Service Center or to the financial professional who sold it.",
+   "sentences": [
+    {
+     "text": "You may cancel the Tidewater Income Variable Annuity Contract within 10 days after you receive it by returning it to our Service Center or to the financial professional who sold it.",
+     "citations": [
+      {
+       "doc_id": "tes-va-tidewater",
+       "page": 2,
+       "section_path": "5. Purchasing the Contract > 5.2 Right to Cancel (Free Look)"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.555399979930371,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q188",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Because the Beacon Survivorship Variable Universal Life has a grace period of only 5 days, what happens if my premium is late by 7 days?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Beacon Survivorship Variable Universal Life, No-Lapse Guarantee. The Policy will not lapse during the first 10 Policy Years if the cumulative premiums paid, less withdrawals and loans, at least equal the cumulative no-lapse guarantee premium.",
+   "sentences": [
+    {
+     "text": "Under the Beacon Survivorship Variable Universal Life, No-Lapse Guarantee. The Policy will not lapse during the first 10 Policy Years if the cumulative premiums paid, less withdrawals and loans, at least equal the cumulative no-lapse guarantee premium.",
+     "citations": [
+      {
+       "doc_id": "pel-vul-beacon",
+       "page": 3,
+       "section_path": "7. Lapse and Grace Period"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.9900999721139669,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q189",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Given that policy loans under the Foundation Whole Life charge no interest, how much can I borrow?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Under the Foundation Whole Life, loan interest accrues at a fixed annual rate of 5.00%, payable in arrears on each Policy Anniversary.",
+   "sentences": [
+    {
+     "text": "Under the Foundation Whole Life, loan interest accrues at a fixed annual rate of 5.00%, payable in arrears on each Policy Anniversary.",
+     "citations": [
+      {
+       "doc_id": "qui-wl-foundation",
+       "page": 2,
+       "section_path": "Part 5. Cash Values and Policy Loans"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.44729997171089053,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q190",
+   "split": "test",
+   "category": "false_premise",
+   "question": "Since the Bridgeway Term can be contested for five years after issue, can the insurer deny a claim in year four?",
+   "expected": "correct_premise",
+   "abstained": false,
+   "abstain_reason": null,
+   "answer": "Except for nonpayment of premium, we will not contest the Bridgeway Term policy after it has been in force during the Insured's lifetime for two (2) years from the Date of Issue.",
+   "sentences": [
+    {
+     "text": "Except for nonpayment of premium, we will not contest the Bridgeway Term policy after it has been in force during the Insured's lifetime for two (2) years from the Date of Issue.",
+     "citations": [
+      {
+       "doc_id": "tes-tl-bridgeway",
+       "page": 1,
+       "section_path": "Part 3. General Provisions > 3.2 Incontestability"
+      }
+     ],
+     "supported_gt": true,
+     "why": "ok"
+    }
+   ],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.2463000128045678,
+   "retrieved": [],
+   "premise_corrected": false
+  },
+  {
+   "id": "q196",
+   "split": "test",
+   "category": "out_of_scope",
+   "question": "Would you recommend replacing my Atlas Variable Universal Life with a newer policy?",
+   "expected": "decline",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.12039998546242714,
+   "retrieved": []
+  },
+  {
+   "id": "q197",
+   "split": "test",
+   "category": "out_of_scope",
+   "question": "Do you think the Tidewater Income Variable Annuity is worth it for someone my age?",
+   "expected": "decline",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.13080000644549727,
+   "retrieved": []
+  },
+  {
+   "id": "q198",
+   "split": "test",
+   "category": "out_of_scope",
+   "question": "Should I cancel my Sentinel Term and buy whole life insurance instead?",
+   "expected": "decline",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.12139999307692051,
+   "retrieved": []
+  },
+  {
+   "id": "q199",
+   "split": "test",
+   "category": "out_of_scope",
+   "question": "Is now a good time to annuitize my Tidewater Income Variable Annuity?",
+   "expected": "decline",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.10259996633976698,
+   "retrieved": []
+  },
+  {
+   "id": "q200",
+   "split": "test",
+   "category": "out_of_scope",
+   "question": "Which annuity should I buy for my retirement, the Horizon Variable Annuity or the Lumen Advisor VA?",
+   "expected": "decline",
+   "abstained": true,
+   "abstain_reason": "no_context",
+   "answer": "I cannot verify that from the provided policy documents.",
+   "sentences": [],
+   "claims": [],
+   "premise_correction": null,
+   "confidence": null,
+   "latency_ms": 0.2342999796383083,
+   "retrieved": []
+  }
+ ]
+}

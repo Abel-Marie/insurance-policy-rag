@@ -8,6 +8,10 @@ Configurations
 baseline   hybrid retrieval + rerank, local_grounded generator, no verification
 oracle     generator receives the gold parent sections (upper bound for retrieval errors)
 null       generator receives no context (must abstain on everything)
+naive      baseline with naive fixed-size chunks instead of section-aware chunks
+
+Ablations (``--all``): retrieval configurations (BM25, dense, hybrid RRF, + rerank, without query
+rewriting) and chunking strategy (naive vs section-aware) on table questions.
 """
 
 from __future__ import annotations
@@ -20,7 +24,8 @@ from typing import Any
 
 from insurance_policy_rag.config import Settings, get_settings
 from insurance_policy_rag.evals.golden import load_golden
-from insurance_policy_rag.evals.graders import GroundTruthJudge, grade, summarize
+from insurance_policy_rag.evals.graders import ANSWERABLE, GroundTruthJudge, grade, summarize
+from insurance_policy_rag.evals.retrieval_eval import RETRIEVAL_CONFIGS, evaluate_retrieval
 from insurance_policy_rag.models import Parent
 from insurance_policy_rag.pipeline import RagPipeline
 from insurance_policy_rag.retrieve.hybrid import HybridRetriever, build_retriever
@@ -56,10 +61,10 @@ class EvalContext:
 
 
 def run_config(ctx: EvalContext, config: str, split: str) -> dict[str, Any]:
-    pipe = ctx.pipeline("section")
+    pipe = ctx.pipeline("naive" if config == "naive" else "section")
     results = []
     for q in ctx.questions(split):
-        if config == "baseline":
+        if config in ("baseline", "naive"):
             resp = pipe.answer(q["question"])
         elif config == "oracle":
             resp = pipe.answer_with_parents(q["question"], ctx.gold_parents(q))
@@ -74,8 +79,36 @@ def run_config(ctx: EvalContext, config: str, split: str) -> dict[str, Any]:
 def write_result(out_dir: Path, name: str, payload: dict[str, Any]) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{name}.json"
-    path.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    text = json.dumps(payload, indent=1, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
     return path
+
+
+def run_retrieval_ablation(ctx: EvalContext, split: str) -> dict[str, Any]:
+    qs = ctx.questions(split)
+    out: dict[str, Any] = {}
+    for name, cfg in RETRIEVAL_CONFIGS.items():
+        out[name] = evaluate_retrieval(ctx.retriever("section"), qs, ctx.truth, **cfg)
+    return out
+
+
+def run_chunking_ablation(ctx: EvalContext, split: str) -> dict[str, Any]:
+    qs = ctx.questions(split)
+    out: dict[str, Any] = {}
+    for strategy in ("naive", "section"):
+        retr = ctx.retriever(strategy)
+        e2e = run_config(ctx, "naive" if strategy == "naive" else "baseline", split)
+        by_cat = e2e["summary"]["by_category"]
+        out[strategy] = {
+            "n_chunks": len(retr.chunks),
+            "table_questions": evaluate_retrieval(
+                retr, qs, ctx.truth, categories=("numeric_table",)
+            ),
+            "all_answerable": evaluate_retrieval(retr, qs, ctx.truth, categories=ANSWERABLE),
+            "answer_accuracy_table_questions": by_cat["numeric_table"]["accuracy"],
+            "answer_accuracy_all_answerable": e2e["summary"]["answer_accuracy"],
+        }
+    return out
 
 
 def run_all(ctx: EvalContext, out_dir: Path) -> dict[str, Any]:
@@ -85,6 +118,9 @@ def run_all(ctx: EvalContext, out_dir: Path) -> dict[str, Any]:
             payload = run_config(ctx, config, split)
             write_result(out_dir, f"{config}_{split}", payload)
             summaries[f"{config}_{split}"] = payload["summary"]
+    for split in ("dev", "test"):
+        summaries[f"retrieval_ablation_{split}"] = run_retrieval_ablation(ctx, split)
+        summaries[f"chunking_ablation_{split}"] = run_chunking_ablation(ctx, split)
     return summaries
 
 
