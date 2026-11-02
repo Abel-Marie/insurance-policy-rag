@@ -22,6 +22,7 @@ from insurance_policy_rag.generate.schema import (
 )
 from insurance_policy_rag.models import Parent
 from insurance_policy_rag.providers.base import GenerationProvider, make_contexts
+from insurance_policy_rag.providers.factory import make_provider
 from insurance_policy_rag.providers.local_grounded import LocalGroundedProvider
 from insurance_policy_rag.retrieve.hybrid import HybridRetriever, RetrievalResult, build_retriever
 from insurance_policy_rag.retrieve.query_rewrite import QueryAnalysis, analyze
@@ -211,4 +212,5 @@ class RagPipeline:
 
 def build_pipeline(settings: Settings | None = None, strategy: str | None = None) -> RagPipeline:
     settings = settings or get_settings()
-    return RagPipeline(build_retriever(settings, strategy), settings=settings)
+    retriever = build_retriever(settings, strategy)
+    return RagPipeline(retriever, make_provider(settings, retriever), settings=settings)

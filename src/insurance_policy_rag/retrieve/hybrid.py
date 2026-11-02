@@ -12,6 +12,7 @@ from typing import Any
 
 from insurance_policy_rag.config import Settings, get_settings
 from insurance_policy_rag.index.base import VectorStore
+from insurance_policy_rag.index.factory import make_store
 from insurance_policy_rag.index.local_store import LocalVectorStore
 from insurance_policy_rag.ingest.chunker import chunk_corpus
 from insurance_policy_rag.ingest.loader import load_parsed_corpus
@@ -181,6 +182,7 @@ def build_retriever(
         parents,
         EntityLexicon(manifest),
         embedder=LsaEmbedder(dim=settings.embedding_dim),
+        store=make_store(settings),
         rrf_k=settings.rrf_k,
         candidate_k=settings.retrieve_top_k,
         top_k=settings.rerank_top_k,
