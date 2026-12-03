@@ -1,4 +1,5 @@
 # insurance-policy-rag
+[![ci](https://github.com/Abel-Marie/insurance-policy-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Abel-Marie/insurance-policy-rag/actions/workflows/ci.yml)
 
 Source-citing question answering over life-insurance and annuity policy documents. Every sentence
 of an answer cites the document, form number, page, section path and the quoted span it came
