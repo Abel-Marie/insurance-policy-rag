@@ -13,6 +13,7 @@ import streamlit as st
 
 from insurance_policy_rag.config import get_settings
 from insurance_policy_rag.ingest.loader import load_parsed_corpus
+from insurance_policy_rag.models import ParsedDocument
 from insurance_policy_rag.pipeline import RagPipeline, build_pipeline
 from insurance_policy_rag.ui.render import citation_label, highlight_html, pdf_page_png
 
@@ -25,7 +26,7 @@ def pipeline() -> RagPipeline:
 
 
 @st.cache_resource
-def parsed_docs() -> dict[str, object]:
+def parsed_docs() -> dict[str, ParsedDocument]:
     docs, _ = load_parsed_corpus(get_settings())
     return {d.doc_id: d for d in docs}
 
